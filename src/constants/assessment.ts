@@ -1,31 +1,72 @@
 export const assessmentPreview = {
-  headline: "Discover Your Performance Profile",
+  headline: "Build your baseline profile",
   subheadline:
-    "A 5-minute structured assessment that maps your goals across all four pillars and recommends your optimal path.",
-  duration: "5 min",
-  questions: 12,
-  cta: "Begin Assessment",
+    "Height, weight, target, and goals — we translate your inputs into a clear starting point across training, nutrition, and recovery.",
+  duration: "2 min",
+  cta: "See your plan",
 } as const;
 
-export const assessmentSteps = [
+export const assessmentGoals = [
   {
-    id: "goals",
-    title: "Your Goals",
-    description: "What do you want to achieve in the next 90 days?",
-    options: ["Build muscle", "Lose fat", "Improve sport performance", "Mental clarity", "Overall wellness"],
+    id: "lose-fat",
+    label: "Lose body fat",
+    description: "Reduce weight while preserving lean mass and energy.",
   },
   {
-    id: "activity",
-    title: "Activity Level",
-    description: "How would you describe your current training frequency?",
-    options: ["Sedentary", "1-2x per week", "3-4x per week", "5+ per week", "Elite athlete"],
+    id: "build-muscle",
+    label: "Build muscle",
+    description: "Prioritize strength, hypertrophy, and progressive overload.",
   },
   {
-    id: "nutrition",
-    title: "Nutrition Habits",
-    description: "How do you currently approach nutrition?",
-    options: ["No tracking", "Casual awareness", "Track macros", "Meal prep regularly", "Work with nutritionist"],
+    id: "recompose",
+    label: "Recomposition",
+    description: "Shift body composition without chasing a single number on the scale.",
   },
+  {
+    id: "maintain",
+    label: "Maintain & optimize",
+    description: "Hold your current weight and sharpen habits across pillars.",
+  },
+  {
+    id: "performance",
+    label: "Sport performance",
+    description: "Train for speed, power, endurance, or competition peaks.",
+  },
+] as const;
+
+export const assessmentActivityLevels = [
+  {
+    id: "sedentary",
+    label: "Mostly sedentary",
+    description: "Desk-led days with little structured training.",
+  },
+  {
+    id: "light",
+    label: "1–2 sessions / week",
+    description: "Light activity or inconsistent gym time.",
+  },
+  {
+    id: "moderate",
+    label: "3–4 sessions / week",
+    description: "Regular training with moderate weekly volume.",
+  },
+  {
+    id: "high",
+    label: "5+ sessions / week",
+    description: "High-frequency training or active lifestyle.",
+  },
+  {
+    id: "athlete",
+    label: "Competitive athlete",
+    description: "Structured sport schedule with periodized demands.",
+  },
+] as const;
+
+export const assessmentStepsMeta = [
+  { id: "body", title: "Body metrics", description: "Height, weight, and current BMI." },
+  { id: "goal", title: "Your target", description: "Goal direction and target weight." },
+  { id: "activity", title: "Training load", description: "How you move week to week." },
+  { id: "results", title: "Your profile", description: "Baseline summary and recommended path." },
 ] as const;
 
 export const communityPreview = {

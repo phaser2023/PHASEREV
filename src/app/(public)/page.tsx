@@ -2,7 +2,7 @@ import { homeHero } from "@/constants/hero";
 import { pillars } from "@/constants/pillars";
 import { featuredCoaches, testimonials } from "@/constants/coaches";
 import { membershipTiers, membershipPreview } from "@/constants/pricing";
-import { assessmentPreview, assessmentSteps, communityPreview } from "@/constants/assessment";
+import { assessmentPreview, communityPreview } from "@/constants/assessment";
 import { HeroSection } from "@/sections/landing/hero-section";
 import { PillarsPreviewSection } from "@/sections/landing/pillars-preview-section";
 import { EcosystemInteractiveSection } from "@/sections/landing/ecosystem-interactive-section";
@@ -29,15 +29,13 @@ export default function HomePage() {
         subtitle="Training, nutrition, sport, and mental wellness — designed to work together around how you live and train."
         pillars={pillars}
       />
-      <EcosystemInteractiveSection pillars={pillars} />
       <AssessmentPreviewSection
         headline={assessmentPreview.headline}
         subheadline={assessmentPreview.subheadline}
         duration={assessmentPreview.duration}
-        questions={assessmentPreview.questions}
         cta={assessmentPreview.cta}
-        steps={assessmentSteps}
       />
+      <EcosystemInteractiveSection pillars={pillars} />
       <CoachesGridSection
         title="Featured coaches"
         subtitle="Elite practitioners across every pillar, ready to guide your journey."

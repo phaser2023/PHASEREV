@@ -1,7 +1,12 @@
 import { pillarHeroes } from "@/constants/hero";
 import { nutritionMeals } from "@/constants/pillars";
 import { nutritionSummary } from "@/constants/dashboard";
+import {
+  nutritionRegionsWithCoverage,
+  defaultNutritionRegionId,
+} from "@/constants/nutrition-regions";
 import { PillarHeroSection } from "@/sections/shared/pillar-hero-section";
+import { RegionalMealsSection } from "@/sections/nutrition/regional-meals-section";
 import { MealPlanCardsSection } from "@/sections/nutrition/meal-plan-cards-section";
 import { NutritionDashboardSection } from "@/sections/nutrition/nutrition-dashboard-section";
 import { FinalCtaSection } from "@/sections/landing/final-cta-section";
@@ -17,7 +22,13 @@ export default function RevNutritionPage() {
         subheadline={hero.subheadline}
         videoLabel={hero.videoLabel}
         cta={{ label: "Start tracking", href: "/pricing" }}
-        secondaryCta={{ label: "View meal plans", href: "#meals" }}
+        secondaryCta={{ label: "Explore regions", href: "#regional" }}
+      />
+      <RegionalMealsSection
+        title="Meals shaped by where you live"
+        subtitle="Select a region on the globe — recommendations adapt to local ingredients, flavours, and everyday eating habits."
+        regions={nutritionRegionsWithCoverage}
+        defaultRegionId={defaultNutritionRegionId}
       />
       <div id="meals">
         <MealPlanCardsSection

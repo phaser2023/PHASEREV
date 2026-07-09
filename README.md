@@ -1,32 +1,34 @@
 # Phase-Rev
 
-Premium wellness platform frontend — **V1 MVP (hardcoded review build)**.
+Premium wellness platform frontend — **V2 MVP (hardcoded review build)**.
 
 ## Documentation
 
 | Doc | Purpose |
 |-----|---------|
-| [ARCHITECTURE.md](./ARCHITECTURE.md) | System design — layouts, state, routing, conventions |
-| [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md) | Iteration history, decisions, issues, debugging guide |
+| [CLIENT_GUIDE_V2.md](./CLIENT_GUIDE_V2.md) | **Current** client guide — pages, sections, what's interactive |
+| [CLIENT_GUIDE_V1.md](./CLIENT_GUIDE_V1.md) | Archived V1 guide |
+| [ARCHITECTURE.md](./ARCHITECTURE.md) | System design — layouts, globe, assessment, routing |
+| [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md) | Iteration history, decisions, debugging |
 
 ## Quick start
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run typecheck
-npm run build
+pnpm install
+pnpm run dev      # http://localhost:3000
+pnpm run typecheck
+pnpm run build
 ```
 
 ## MVP routes
 
 | Route | Page |
 |-------|------|
-| `/` | Home — hero, pillars, assessment, coaches, pricing, community, testimonials |
+| `/` | Home — hero, pillars, **assessment wizard**, ecosystem, coaches, pricing, community, testimonials |
 | `/ecosystem` | Four-pillar ecosystem map |
 | `/physical-performance` | Programs, coaches, transformations |
 | `/athletic-performance` | Sports cards, psychology, reaction training |
-| `/rev-nutrition` | Meal plans, macros, hydration |
+| `/rev-nutrition` | **Regional globe**, meal plans, macros, hydration |
 | `/mental-wellness` | Meditation, mood tracker, breathing |
 | `/coaches` | Coach profiles with credentials |
 | `/pricing` | Membership tiers + feature comparison |
@@ -35,4 +37,6 @@ npm run build
 
 **Content:** All copy lives in `src/constants/` — pages import constants, sections receive props.
 
-**Not in MVP:** Supabase, auth, APIs, admin, config system.
+**Interactive previews (V2):** Homepage assessment wizard (4 steps, no save); nutrition regional SVG globe (14 regions).
+
+**Not in MVP:** Supabase, auth, APIs, admin, config system, saved assessment results.

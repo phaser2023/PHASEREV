@@ -39,7 +39,7 @@ export const revNavItems = [
 
 export const siteMeta = {
   name: "Phase Rev",
-  tagline: "Holistic wellness & performance",
+  tagline: "Rework, rebuild, recharge",
   description:
     "Physical training, athletic mastery, precision nutrition, and mental wellness — brought together in one membership.",
 } as const;

@@ -733,8 +733,6 @@ Hero, pillars (full-viewport scenes), assessment (journey UI), coaches (cinemati
 
 ---
 
-*Last updated: 2025-06-27*
-
 **Date:** 2025-06-27  
 **Prompt:** PROMPT 1.5 — Build Phase Rev V1 Frontend MVP  
 **Goal:** Visually complete reviewable prototype — no backend, all content hardcoded in `src/constants/`
@@ -980,3 +978,57 @@ npm run typecheck   # exit 0
 ---
 
 *Last updated: 2025-06-27*
+
+---
+
+### Iteration 20 — V2 documentation sync + feature polish
+
+**Date:** 2026-07-01  
+**Goal:** Align product docs with shipped UI — regional SVG globe, interactive assessment, branding, homepage order.
+
+#### Regional nutrition globe
+
+| File | Change |
+|------|--------|
+| `components/globe/svg-globe.tsx` | SVG orthographic globe — drag rotate, ocean/land fills, country highlights |
+| `components/globe/meal-recommendation-globe.tsx` | Shell + region readout |
+| `lib/world-map.ts` | d3-geo paths, `getCountryIdsForRegion()` from Natural Earth |
+| `constants/nutrition-regions.ts` | 14 regions with meals |
+| `constants/nutrition-region-coverage.ts` | Lat/lng clusters per region |
+| `sections/nutrition/regional-meals-section.tsx` | Two-column layout, chevron prev/next, scrollable meal panel |
+
+**Removed:** Cobe WebGL globe (`cobe-globe.tsx`, `lib/geo.ts`, `cobe` package).
+
+**Deps added:** `d3-geo`, `topojson-client`, `world-atlas`.
+
+#### Homepage assessment wizard
+
+| File | Change |
+|------|--------|
+| `sections/landing/assessment-preview-section.tsx` | 4-step BMI-style wizard (metrics → target/goal → activity → results) |
+| `lib/bmi.ts` | BMI calculation, categories, gauge percent |
+| `constants/assessment.ts` | Goals, activity levels, step metadata |
+
+#### Copy & layout
+
+- `siteMeta.tagline` → **Built for your next phase**
+- `homeHero.badge` → **Performance membership**
+- Homepage order: Pillars → **Assessment** → Ecosystem (assessment moved above ecosystem)
+- Removed regional meals footer banner (“Plans adapt to local ingredients…”)
+
+#### Documentation
+
+- Created **CLIENT_GUIDE_V2.md** (client-facing, current)
+- Updated **ARCHITECTURE.md**, **README.md**, **DEVELOPMENT_LOG.md**
+- **CLIENT_GUIDE_V1.md** superseded — kept for history
+
+#### Verification
+
+```bash
+pnpm run typecheck   # exit 0
+pnpm run dev         # / and /rev-nutrition#regional
+```
+
+---
+
+*Last updated: 2026-07-01*

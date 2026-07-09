@@ -1,9 +1,11 @@
 # Phase-Rev — Frontend Architecture
 
-Staff-level foundation document for a team of five frontend developers.
-Scaffold only — no UI, pages, business logic, auth, or backend.
+Technical reference for the Phase Rev V2 review build — Next.js 15 App Router, TypeScript, Tailwind v4, Framer Motion.
 
-> **Debugging & iteration history:** see [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md) for what was built, why, known issues, and a step-by-step debugging playbook.
+> **Client-facing overview:** [CLIENT_GUIDE_V2.md](./CLIENT_GUIDE_V2.md)  
+> **Iteration history & debugging:** [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)
+
+**Current state:** Full marketing site + Rev dashboard preview. Content in `src/constants/`. No backend, auth, or payments. Interactive previews: homepage assessment wizard, nutrition regional SVG globe.
 
 ---
 
@@ -11,119 +13,79 @@ Scaffold only — no UI, pages, business logic, auth, or backend.
 
 ```
 PHASE-REV/
-├── .env.example
-├── .gitignore
 ├── ARCHITECTURE.md
-├── components.json              # shadcn/ui config
+├── CLIENT_GUIDE_V2.md
+├── DEVELOPMENT_LOG.md
+├── README.md
+├── components.json
 ├── next.config.ts
 ├── package.json
 ├── postcss.config.mjs
 ├── tsconfig.json
-├── public/
-│   ├── fonts/
-│   └── images/
+├── public/                      # Static assets (add herophaserev.mp4 here)
 └── src/
     ├── app/
-    │   ├── layout.tsx           # Root layout — fonts, providers
-    │   ├── loading.tsx          # Global loading boundary
-    │   ├── error.tsx            # Global error boundary
+    │   ├── layout.tsx
+    │   ├── loading.tsx
+    │   ├── error.tsx
     │   ├── not-found.tsx
-    │   ├── globals.css          # Tailwind v4 + design tokens
-    │   ├── (public)/            # Route group — no URL segment
-    │   │   ├── layout.tsx       # PublicShell wrapper
-    │   │   ├── loading.tsx
+    │   ├── globals.css
+    │   ├── (public)/            # Marketing site — PublicShell
+    │   │   ├── layout.tsx
     │   │   ├── page.tsx         # /
-    │   │   ├── about/
     │   │   ├── ecosystem/
     │   │   ├── physical-performance/
     │   │   ├── athletic-performance/
     │   │   ├── rev-nutrition/
     │   │   ├── mental-wellness/
     │   │   ├── coaches/
-    │   │   ├── assessment/
-    │   │   ├── pricing/
-    │   │   ├── login/
-    │   │   └── signup/
-    │   └── (portal)/            # Route group — no URL segment
-    │       ├── layout.tsx       # PortalShell wrapper
-    │       └── portal/
-    │           ├── loading.tsx
-    │           ├── page.tsx     # /portal
-    │           ├── overview/
-    │           ├── workouts/
-    │           ├── combat/
-    │           ├── athletics/
-    │           ├── nutrition/
-    │           ├── journal/
-    │           ├── meditation/
-    │           ├── progress/
-    │           ├── consultations/
-    │           ├── community/
-    │           └── settings/
+    │   │   └── pricing/
+    │   ├── (auth)/
+    │   │   ├── layout.tsx       # No navbar/footer
+    │   │   └── login/
+    │   └── (rev)/               # Member preview — RevShell
+    │       ├── layout.tsx
+    │       └── rev/
+    │           ├── page.tsx     # → /rev/overview
+    │           └── overview/
     ├── components/
-    │   ├── inventory.ts         # Component manifest
-    │   ├── ui/                  # shadcn primitives
-    │   ├── cards/
-    │   ├── buttons/
-    │   ├── inputs/
-    │   ├── charts/
-    │   ├── modals/
-    │   ├── navigation/          # Shells, navbar, sidebar
-    │   ├── overlays/
-    │   ├── loaders/
-    │   └── skeletons/
+    │   ├── globe/               # SVG regional meal globe
+    │   │   ├── svg-globe.tsx
+    │   │   └── meal-recommendation-globe.tsx
+    │   ├── motion/              # Reveal, Stagger, PageTransition, etc.
+    │   ├── layout/              # Container, Section, SectionHeader
+    │   ├── buttons/             # CTAButton
+    │   ├── cards/               # GlassCard
+    │   ├── navigation/          # Navbar, Footer, PublicShell, RevShell
+    │   ├── overlays/            # PagePreloader, CinematicMediaPlaceholder
+    │   ├── skeletons/
+    │   └── ui/                  # shadcn primitives
     ├── sections/
-    │   ├── inventory.ts         # Section manifest
-    │   ├── landing/
-    │   ├── physical/
-    │   ├── athletic/
-    │   ├── nutrition/
-    │   ├── mental/
-    │   ├── assessment/
-    │   ├── coaches/
-    │   ├── pricing/
-    │   └── portal/
+    │   ├── landing/             # Hero, pillars, assessment, ecosystem, etc.
+    │   ├── ecosystem/
+    │   ├── nutrition/           # RegionalMeals, MealPlan, MacroViz
+    │   ├── physical/ | athletic/ | mental/
+    │   ├── coaches/ | pricing/ | login/ | rev/
+    │   └── shared/              # PillarHeroSection
     ├── animations/
-    │   ├── index.ts
-    │   ├── variants.ts          # Framer Motion presets
-    │   └── gsap-config.ts       # GSAP defaults + a11y
+    │   ├── variants.ts
+    │   └── gsap-config.ts
     ├── hooks/
-    │   ├── index.ts
-    │   ├── use-scroll-restoration.ts
-    │   ├── use-keyboard-shortcuts.ts
-    │   ├── use-media-query.ts
-    │   └── use-route-change-cleanup.ts
-    ├── stores/
-    │   ├── index.ts
-    │   ├── ui-store.ts
-    │   ├── session-store.ts
-    │   └── portal-filter-store.ts
+    ├── stores/                  # ui, session, portal-filter (scaffold)
     ├── providers/
-    │   ├── index.ts             # AppProviders composition
-    │   ├── query-provider.tsx
-    │   ├── theme-provider.tsx
-    │   ├── motion-provider.tsx
-    │   ├── smooth-scroll-provider.tsx
-    │   ├── toast-provider.tsx
-    │   ├── modal-provider.tsx
-    │   └── command-palette-provider.tsx
-    ├── constants/
-    │   ├── routes.ts
-    │   ├── navigation.ts
-    │   ├── pillars.ts
-    │   └── theme.ts
-    ├── services/
-    │   └── index.ts             # Data layer stubs
+    ├── constants/               # All marketing + sample data
+    │   ├── navigation.ts        # siteMeta, featureFlags, nav
+    │   ├── hero.ts | pillars.ts | coaches.ts | pricing.ts
+    │   ├── assessment.ts
+    │   ├── nutrition-regions.ts
+    │   └── nutrition-region-coverage.ts
+    ├── services/                # Stubs for future API layer
     ├── types/
-    │   ├── index.ts
-    │   ├── navigation.ts
-    │   └── user.ts
-    ├── lib/
-    │   ├── utils.ts             # cn()
-    │   ├── image.ts             # next/image config
-    │   └── dynamic.ts           # dynamic import registry
-    └── config/
-        └── site.ts
+    └── lib/
+        ├── utils.ts
+        ├── bmi.ts               # BMI calc, categories, gauge %
+        ├── world-map.ts         # d3-geo paths + region → country IDs
+        └── globe-projection.ts  # GlobeRotation type + projection helpers
 ```
 
 ---
@@ -131,35 +93,27 @@ PHASE-REV/
 ## 2. Routing Tree
 
 ```
-/                                    → (public) Home
-/about                               → About
-/ecosystem                           → Ecosystem overview
-/physical-performance                → Pillar 01
-/athletic-performance                → Pillar 02
-/rev-nutrition                       → Pillar 03
-/mental-wellness                     → Pillar 04
+/                                    → Home (hero → pillars → assessment → ecosystem → …)
+/ecosystem                           → Four-pillar ecosystem map
+/physical-performance                → Physical pillar
+/athletic-performance                → Athletic pillar
+/rev-nutrition                       → Nutrition pillar (+ #regional globe)
+/mental-wellness                     → Mental pillar
 /coaches                             → Coach directory
-/assessment                          → Public assessment flow
 /pricing                             → Membership tiers
-/login                               → Auth shell (no impl)
-/signup                              → Auth shell (no impl)
+/login                               → Auth UI only (no backend)
 
-/portal                              → Portal index (redirect target)
-/portal/overview                     → Member dashboard
-/portal/workouts                     → Physical training
-/portal/combat                       → Combat / martial arts
-/portal/athletics                    → Sport-specific training
-/portal/nutrition                    → Meal & macro tracking
-/portal/journal                      → AI journaling
-/portal/meditation                   → Meditation library
-/portal/progress                     → Cross-pillar analytics
-/portal/consultations                → Booking & sessions
-/portal/community                    → Community hub
-/portal/settings                     → Account preferences
+/rev                                  → Redirect to /rev/overview
+/rev/overview                        → Member dashboard preview
+
+/portal/*                            → 301 → /rev/overview (legacy URLs)
 ```
 
-**Route groups:** `(public)` and `(portal)` share no URL prefix but apply distinct layouts.
-**No blogs, SEO pages, or CMS routes.**
+**Route groups:** `(public)`, `(auth)`, `(rev)` — no URL segment, distinct layouts.
+
+**Homepage section order** (`(public)/page.tsx`): Hero → Pillars → Assessment → Ecosystem → Coaches → Pricing → Community → Testimonials → Final CTA.
+
+**Assessment:** Homepage section only (`#assessment`); no dedicated `/assessment` route in MVP.
 
 ---
 
@@ -176,11 +130,10 @@ PHASE-REV/
 - Hooks: scroll restoration, route-change cleanup, ⌘K shortcut
 - Intended for visitors and unauthenticated exploration
 
-### Portal Layout (`src/app/(portal)/layout.tsx`)
-- Wraps content in `PortalShell`
-- Slots: **PortalSidebar** (left) → **PortalTopNav** + **main**
-- Same global hooks as public shell
-- Sidebar collapse state lives in `useUIStore`
+### Rev Layout (`src/app/(rev)/layout.tsx`)
+- Wraps content in `RevShell`
+- Slots: **RevSidebar** (left) → **RevTopNav** + **main**
+- Only Overview is active in MVP; other sidebar items are disabled previews
 - Auth guard will be added later at layout or middleware level
 
 ### Loading Strategy
@@ -188,7 +141,7 @@ PHASE-REV/
 |----------|------|-------|
 | Root | `app/loading.tsx` | App-wide fallback |
 | Public | `(public)/loading.tsx` | Marketing pages |
-| Portal | `portal/loading.tsx` | Authenticated views |
+| Rev | `(rev)/rev/loading.tsx` | Dashboard preview |
 
 ### Error Strategy
 - `app/error.tsx` — client error boundary at root
@@ -236,10 +189,14 @@ PHASE-REV/
 - Native scroll restoration handled separately in `useScrollRestoration`
 - GSAP ScrollTrigger should sync with Lenis instance when both are active
 
-### Layer 4 — Three.js / R3F (immersive backgrounds)
-- Dynamic import only (`src/lib/dynamic.ts`) — `ssr: false`
-- Lives in `components/overlays/`
-- Mount on hero / ecosystem pages only; dispose on unmount
+### Layer 4 — SVG Globe (nutrition regional meals)
+- `components/globe/svg-globe.tsx` — orthographic projection, drag rotation
+- `lib/world-map.ts` — Natural Earth country paths via `world-atlas` + `topojson-client`
+- `d3-geo` for projection; region highlights via `getCountryIdsForRegion()`
+- No WebGL on nutrition page (legacy Three.js deps remain in package.json but unused)
+
+### Layer 4b — Three.js / R3F (optional, not wired in V2)
+- Packages present for future hero/3D work; not mounted in current pages
 
 ### Layer 5 — Page Transitions
 - `components/overlays/PageTransition` — AnimatePresence on route key
@@ -254,34 +211,33 @@ PHASE-REV/
 
 ## 6. Reusable Component Inventory
 
-### Atomic (`components/`)
+### Key components (`components/`)
 
-| Directory | Components |
-|-----------|------------|
-| **cards** | MealCard, MeditationCard, ProgramCard, ExerciseCard, CoachCard, MembershipCard, QuestionCard, ResultCard |
-| **buttons** | CTAButton, IconButton, GhostButton, PillarButton |
-| **inputs** | SearchInput, MacroInput, MoodSelector, DateRangePicker |
-| **charts** | MacroCircle, ProgressRing, HydrationWidget, TrendChart |
-| **modals** | BookingModal, AssessmentModal, ConfirmModal |
-| **navigation** | Navbar, Footer, PortalSidebar, PortalTopNav, Breadcrumbs, MobileNav, CommandPalette |
-| **overlays** | PageTransition, HeroParticles, ThreeScene, VideoOverlay |
-| **loaders** | PageLoader, SectionLoader, InlineSpinner |
-| **skeletons** | CardSkeleton, ChartSkeleton, ListSkeleton, DashboardSkeleton |
-| **ui** | shadcn primitives (Button, Dialog, Toast, etc.) |
+| Directory | Key files |
+|-----------|-----------|
+| **globe** | `svg-globe.tsx`, `meal-recommendation-globe.tsx` |
+| **motion** | `Reveal`, `Stagger`, `PageTransition`, `ProgressFill`, `AnimatedSectionHeader` |
+| **navigation** | `Navbar`, `Footer`, `PublicShell`, `RevShell`, `RevSidebar`, `RevTopNav` |
+| **overlays** | `PagePreloader`, `CinematicMediaPlaceholder`, `AnimatedCounter` |
+| **layout** | `Container`, `Section`, `SectionHeader` |
+| **cards** | `GlassCard` |
+| **buttons** | `CTAButton` |
+| **skeletons** | `Skeleton`, `PageSkeleton` |
+| **ui** | shadcn — `Button`, `Input`, etc. |
 
-### Composed (`sections/`)
+### Key sections (`sections/`)
 
-| Directory | Sections |
-|-----------|----------|
-| **landing** | HeroSection, HeroBackground, HeroTitle, HeroCTA, HeroParticles, PillarGridSection |
-| **physical** | WorkoutSection, ProgramCard, ExerciseCard, ProgressRing |
-| **athletic** | SportSelector, SkillDrillSection, CoachVideo |
-| **nutrition** | NutritionSection, MealCard, MacroCircle, HydrationWidget |
-| **mental** | MentalWellnessSection, MeditationCard, JournalPreview, MoodTracker |
-| **assessment** | AssessmentSection, AssessmentProgress, QuestionCard, ResultCard |
-| **coaches** | CoachSection, CoachCard, CoachStats |
-| **pricing** | PricingSection, MembershipCard, FeatureComparison, CTAButtons |
-| **portal** | PortalDashboard, QuickActions, RecentActivity, PillarSummary |
+| Directory | Key sections |
+|-----------|--------------|
+| **landing** | `HeroSection`, `PillarsPreviewSection`, `AssessmentPreviewSection`, `EcosystemInteractiveSection`, `TestimonialsSection`, `FinalCtaSection` |
+| **nutrition** | `RegionalMealsSection`, `MealPlanCardsSection`, `NutritionDashboardSection`, `MacroVizSection` |
+| **physical** | `ProgramsGridSection`, `TransformationSection` |
+| **athletic** | `SportsCardsSection`, `AthleticFeaturesSection` |
+| **mental** | `MeditationCardsSection`, `MoodTrackerSection` |
+| **coaches** | `CoachesGridSection`, `CoachProfilesSection` |
+| **pricing** | `PricingPreviewSection`, `FeatureComparisonSection` |
+| **rev** | `ProgressCardsSection`, `WorkoutSummarySection`, `AchievementsSection`, etc. |
+| **shared** | `PillarHeroSection` |
 
 **Composition rule:** Pages import sections. Sections import components. Components import `ui/` primitives.
 
@@ -321,7 +277,7 @@ Exported from `src/providers/index.ts` as `AppProviders`.
 | Area | Decision |
 |------|----------|
 | **RSC-first** | Default to Server Components; `"use client"` only for interactivity |
-| **Code splitting** | Heavy libs (Three, GSAP timelines, Recharts) via `next/dynamic` + `ssr: false` |
+| **Code splitting** | Globe loads client-side; heavy unused libs (Three, Recharts) not mounted in V2 |
 | **Package imports** | `optimizePackageImports` for lucide, framer-motion, recharts |
 | **Images** | `next/image` with AVIF/WebP; sizes defined in `lib/image.ts` |
 | **Fonts** | `next/font` with `display: swap` — no layout shift |
@@ -329,7 +285,8 @@ Exported from `src/providers/index.ts` as `AppProviders`.
 | **Query caching** | 60s staleTime, no refetch on window focus |
 | **Route loading** | Segment-level `loading.tsx` + skeleton components |
 | **Scroll** | Lenis feature-flagged; disabled path = native scroll |
-| **3D** | Mount Three scenes only on pages that need them; strict cleanup |
+| **Globe** | SVG + d3-geo; country TopoJSON loaded once; `data-lenis-prevent` on scrollable meal panel |
+| **3D** | Three.js not used in V2 pages; remove deps when cleaning unused packages |
 
 ---
 
@@ -343,7 +300,11 @@ Already declared in `package.json`:
 
 **UI:** `@radix-ui/*` (via shadcn), `lucide-react`, `next-themes`
 
-**Animation:** `framer-motion`, `gsap`, `lenis`, `three`, `@react-three/fiber`, `@react-three/drei`
+**Animation:** `framer-motion`, `gsap`, `lenis`
+
+**Globe / geo:** `d3-geo`, `topojson-client`, `world-atlas`
+
+**Optional / scaffold (in package.json, not all used):** `three`, `@react-three/fiber`, `@react-three/drei`, `recharts`, `embla-carousel-react`
 
 **Data & Forms:** `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `zod`
 
@@ -452,10 +413,42 @@ npx shadcn@latest add button dialog toast dropdown-menu
 
 ---
 
-## Next Steps
+## Regional Meals Globe (implementation notes)
 
-1. `npm install`
-2. `npx shadcn@latest add` core primitives
-3. Implement `Navbar`, `Footer`, `PortalSidebar` in navigation/
-4. Build first section: `HeroSection` in `sections/landing/`
-5. Wire auth middleware when backend is ready
+```
+nutrition-regions.ts + nutrition-region-coverage.ts
+        ↓
+RegionalMealsSection (region state, chevron nav)
+        ↓
+MealRecommendationGlobe → SvgGlobe
+        ↓
+world-map.ts (country paths, highlight IDs per region)
+```
+
+- **14 regions** with lat/lng clusters for auto-rotation focus
+- **Styling:** ocean `#14181c`, land `#3d4650`, highlight `rgba(141,255,77,0.42)`
+- **Interaction:** pointer drag rotates globe; region switch updates highlights + meal list
+
+## Assessment Wizard (implementation notes)
+
+```
+constants/assessment.ts (goals, activity, copy)
+        ↓
+AssessmentPreviewSection (4-step client state)
+        ↓
+lib/bmi.ts (BMI, category, gauge percent)
+```
+
+Steps: body metrics → target & goal → activity → results with recommended pillar path. No persistence or API.
+
+## Next Steps (post-V2)
+
+1. Add `public/herophaserev.mp4` or update hero video path
+2. Wire assessment persistence + dedicated route when backend exists
+3. Remove unused deps (Three.js stack, etc.) after audit
+4. Auth middleware + real Rev routes when Supabase/API ready
+5. CMS or admin for constants migration
+
+---
+
+*Last updated: July 2026*
