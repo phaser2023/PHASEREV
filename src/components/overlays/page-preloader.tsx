@@ -85,7 +85,7 @@ export function PagePreloader() {
           aria-busy="true"
           aria-label="Loading Phase Rev"
         >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(141,255,77,0.07),transparent_58%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(8, 95, 112,0.07),transparent_58%)]" />
 
           <m.div
             exit={{ opacity: 0, y: -6 }}
@@ -105,7 +105,7 @@ export function PagePreloader() {
                 initial={{ opacity: 0, y: reduced ? 0 : 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ ...entrance, delay: reduced ? 0 : 0.1 }}
-                className="font-heading bg-gradient-to-r from-accent-green to-[#b8ff80] bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl"
+                className="font-heading bg-gradient-to-r from-accent-green to-accent-primary-light bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl"
               >
                 Rev
               </m.span>

@@ -16,7 +16,6 @@ interface SvgGlobeProps {
   highlightCoverage?: readonly SvgGlobeHighlightPoint[];
   /** View center — animates toward this when set. */
   focusLocation?: { lat: number; lng: number } | null;
-  focusStrength?: number;
 }
 
 const VIEW_SIZE = 200;
@@ -26,49 +25,74 @@ const GLOBE_R = 71;
 const OCEAN_COLOR = "#14181c";
 const LAND_COLOR = "#3d4650";
 const LAND_STROKE = "#5c6773";
-const REGION_HIGHLIGHT = "rgba(141,255,77,0.42)";
-const REGION_HIGHLIGHT_STROKE = "rgba(141,255,77,0.55)";
+const REGION_HIGHLIGHT = "rgba(8, 95, 112,0.42)";
+const REGION_HIGHLIGHT_STROKE = "rgba(8, 95, 112,0.55)";
 
-function lerpAngle(current: number, target: number, t: number) {
-  let delta = ((target - current + 540) % 360) - 180;
-  return current + delta * t;
+/** Shortest signed delta from current longitude to target (−180…180). */
+function lngDelta(from: number, to: number) {
+  return ((to - from + 540) % 360) - 180;
+}
+
+function easeInOutCubic(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+/** Duration scales with travel distance so near hops feel snappy and far hops stay smooth. */
+function focusDurationMs(latTravel: number, lngTravel: number) {
+  const distance = Math.hypot(latTravel, lngTravel);
+  return Math.min(1400, Math.max(700, 500 + distance * 7));
 }
 
 export function SvgGlobe({
   className,
   highlightCoverage = [],
   focusLocation = null,
-  focusStrength = 0.08,
 }: SvgGlobeProps) {
   const [rotation, setRotation] = useState<GlobeRotation>({ lat: 20, lng: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef({ x: 0, y: 0 });
-  const focusRef = useRef(focusLocation);
-  focusRef.current = focusLocation;
+  const rotationRef = useRef(rotation);
+  rotationRef.current = rotation;
+
+  const focusLat = focusLocation?.lat ?? null;
+  const focusLng = focusLocation?.lng ?? null;
 
   useEffect(() => {
-    if (isDragging) return;
+    if (isDragging || focusLat == null || focusLng == null) return;
 
+    const start = { ...rotationRef.current };
+    const target = { lat: focusLat, lng: focusLng };
+    const deltaLng = lngDelta(start.lng, target.lng);
+    const deltaLat = target.lat - start.lat;
+
+    if (Math.abs(deltaLat) < 0.02 && Math.abs(deltaLng) < 0.02) {
+      setRotation(target);
+      rotationRef.current = target;
+      return;
+    }
+
+    const duration = focusDurationMs(deltaLat, deltaLng);
+    const startTime = performance.now();
     let frame = 0;
     let running = true;
 
-    const tick = () => {
+    const tick = (now: number) => {
       if (!running) return;
-      const target = focusRef.current;
-      if (!target) return;
+      const t = Math.min(1, (now - startTime) / duration);
+      const e = easeInOutCubic(t);
+      const next = {
+        lat: start.lat + deltaLat * e,
+        lng: start.lng + deltaLng * e,
+      };
+      rotationRef.current = next;
+      setRotation(next);
 
-      setRotation((prev) => {
-        const nextLat = prev.lat + (target.lat - prev.lat) * focusStrength;
-        const nextLng = lerpAngle(prev.lng, target.lng, focusStrength);
-        const latDone = Math.abs(nextLat - target.lat) < 0.05;
-        const lngDone = Math.abs(((nextLng - target.lng + 540) % 360) - 180) < 0.05;
-        if (latDone && lngDone) {
-          running = false;
-          return { lat: target.lat, lng: target.lng };
-        }
+      if (t < 1) {
         frame = requestAnimationFrame(tick);
-        return { lat: nextLat, lng: nextLng };
-      });
+      } else {
+        rotationRef.current = target;
+        setRotation(target);
+      }
     };
 
     frame = requestAnimationFrame(tick);
@@ -76,13 +100,11 @@ export function SvgGlobe({
       running = false;
       cancelAnimationFrame(frame);
     };
-  }, [focusLocation, focusStrength, isDragging]);
-
-  const center = rotation;
+  }, [focusLat, focusLng, isDragging]);
 
   const countryPaths = useMemo(
-    () => getCountryPaths(center, GLOBE_R, CX, CY),
-    [center],
+    () => getCountryPaths(rotation, GLOBE_R, CX, CY),
+    [rotation],
   );
 
   const highlightedCountryIds = useMemo(
@@ -96,17 +118,24 @@ export function SvgGlobe({
     (e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
   }, []);
 
-  const onPointerMove = useCallback((e: React.PointerEvent) => {
-    if (!isDragging) return;
-    const dx = e.clientX - dragRef.current.x;
-    const dy = e.clientY - dragRef.current.y;
-    dragRef.current = { x: e.clientX, y: e.clientY };
+  const onPointerMove = useCallback(
+    (e: React.PointerEvent) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragRef.current.x;
+      const dy = e.clientY - dragRef.current.y;
+      dragRef.current = { x: e.clientX, y: e.clientY };
 
-    setRotation((prev) => ({
-      lat: Math.max(-70, Math.min(70, prev.lat - dy * 0.35)),
-      lng: prev.lng - dx * 0.45,
-    }));
-  }, [isDragging]);
+      setRotation((prev) => {
+        const next = {
+          lat: Math.max(-70, Math.min(70, prev.lat - dy * 0.35)),
+          lng: prev.lng - dx * 0.45,
+        };
+        rotationRef.current = next;
+        return next;
+      });
+    },
+    [isDragging],
+  );
 
   const onPointerUp = useCallback(() => {
     setIsDragging(false);
@@ -164,7 +193,7 @@ export function SvgGlobe({
           cy={CY}
           r={GLOBE_R}
           fill="none"
-          stroke="rgba(141,255,77,0.1)"
+          stroke="rgba(8, 95, 112,0.1)"
           strokeWidth="1"
           pointerEvents="none"
         />

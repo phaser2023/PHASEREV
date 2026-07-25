@@ -28,7 +28,7 @@ export function PillarHeroSection({
 
   return (
     <section className="relative flex min-h-screen w-full flex-col overflow-hidden border-b border-white/[0.06] pt-16">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(141,255,77,0.04),transparent_50%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(8, 95, 112,0.04),transparent_50%)]" />
 
       <Container
         size="wide"

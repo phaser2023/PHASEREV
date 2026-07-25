@@ -3,9 +3,10 @@
 Technical reference for the Phase Rev V2 review build — Next.js 15 App Router, TypeScript, Tailwind v4, Framer Motion.
 
 > **Client-facing overview:** [CLIENT_GUIDE_V2.md](./CLIENT_GUIDE_V2.md)  
+> **Member auth & backend integration:** [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md)  
 > **Iteration history & debugging:** [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)
 
-**Current state:** Full marketing site + Rev dashboard preview. Content in `src/constants/`. No backend, auth, or payments. Interactive previews: homepage assessment wizard, nutrition regional SVG globe.
+**Current state:** Full marketing site + Rev member preview. Content in `src/constants/`. **Frontend-only auth** with demo member, local profile data, and member preview gates. See [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md) for backend integration.
 
 ---
 
@@ -13,6 +14,7 @@ Technical reference for the Phase Rev V2 review build — Next.js 15 App Router,
 
 ```
 PHASE-REV/
+├── FRONTEND_BACKEND_INTEGRATION.md  # Frontend ↔ backend integration (canonical)
 ├── ARCHITECTURE.md
 ├── CLIENT_GUIDE_V2.md
 ├── DEVELOPMENT_LOG.md
@@ -49,6 +51,7 @@ PHASE-REV/
     │           ├── page.tsx     # → /rev/overview
     │           └── overview/
     ├── components/
+    │   ├── membership/            # MemberPreviewGate
     │   ├── globe/               # SVG regional meal globe
     │   │   ├── svg-globe.tsx
     │   │   └── meal-recommendation-globe.tsx
@@ -70,7 +73,9 @@ PHASE-REV/
     ├── animations/
     │   ├── variants.ts
     │   └── gsap-config.ts
+    ├── stores/                  # ui, session, user-data, portal-filter
     ├── hooks/
+    │   └── use-member-access.ts # isMember, useUserProfile
     ├── stores/                  # ui, session, portal-filter (scaffold)
     ├── providers/
     ├── constants/               # All marketing + sample data
@@ -83,6 +88,7 @@ PHASE-REV/
     ├── types/
     └── lib/
         ├── utils.ts
+        ├── auth.ts              # validateMemberCredentials (stub)
         ├── bmi.ts               # BMI calc, categories, gauge %
         ├── world-map.ts         # d3-geo paths + region → country IDs
         └── globe-projection.ts  # GlobeRotation type + projection helpers
@@ -426,7 +432,7 @@ world-map.ts (country paths, highlight IDs per region)
 ```
 
 - **14 regions** with lat/lng clusters for auto-rotation focus
-- **Styling:** ocean `#14181c`, land `#3d4650`, highlight `rgba(141,255,77,0.42)`
+- **Styling:** ocean `#14181c`, land `#3d4650`, highlight `rgba(68,110,230,0.42)`
 - **Interaction:** pointer drag rotates globe; region switch updates highlights + meal list
 
 ## Assessment Wizard (implementation notes)
@@ -439,15 +445,31 @@ AssessmentPreviewSection (4-step client state)
 lib/bmi.ts (BMI, category, gauge percent)
 ```
 
-Steps: body metrics → target & goal → activity → results with recommended pillar path. No persistence or API.
+Steps: body metrics → target & goal → activity → results with recommended pillar path. **Members:** results saved to local profile store. **Visitors:** results blurred with sign-in CTA. See [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md).
+
+## Member auth & user data (implementation notes)
+
+```
+constants/test-auth.ts + lib/auth.ts
+        ↓
+login-section → session-store (localStorage)
+        ↓
+ensureProfile → user-data-store (localStorage, per userId)
+        ↓
+useMemberAccess / useUserProfile hooks
+        ↓
+MemberPreviewGate (public pages) | RevAuthGuard (/rev/*)
+```
+
+**Full integration guide:** [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md)
 
 ## Next Steps (post-V2)
 
-1. Add `public/herophaserev.mp4` or update hero video path
-2. Wire assessment persistence + dedicated route when backend exists
+1. Connect auth + profile API (see FRONTEND_BACKEND_INTEGRATION.md checklist)
+2. Add `public/herophaserev.mp4` or update hero video path
 3. Remove unused deps (Three.js stack, etc.) after audit
-4. Auth middleware + real Rev routes when Supabase/API ready
-5. CMS or admin for constants migration
+4. CMS or admin for constants migration
+5. Stripe / membership billing
 
 ---
 

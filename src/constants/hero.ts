@@ -2,7 +2,7 @@ export const homeHero = {
   badge: "Holistic wellness",
   headline: "Elevate Every Dimension of You",
   subheadline:
-    "Phase Rev brings physical training, athletic mastery, precision nutrition, and mental wellness together — so every part of your life works in sync.",
+    "Physical training, athletic mastery, precision nutrition, and mental wellness built to work together.",
   primaryCta: { label: "Start Assessment", href: "#assessment" },
   secondaryCta: { label: "Explore pillars", href: "/ecosystem" },
   stats: [

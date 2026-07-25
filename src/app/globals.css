@@ -7,16 +7,31 @@
   --color-bg-card: rgba(255, 255, 255, 0.03);
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.12);
-  --color-accent-green: #8dff4d;
-  --color-accent-cyan: #00e5ff;
+
+  /* Primary accent — deep teal */
+  --color-accent-primary: #085f70;
+  --color-accent-primary-hover: #3e828f;
+  --color-accent-primary-active: #064451;
+  --color-accent-primary-light: #77a7b0;
+  --color-accent-glow: rgba(8, 95, 112, 0.45);
+  --color-accent-green: var(--color-accent-primary);
+
+  /* Secondary cool — mental wellness, data viz */
+  --color-accent-cyan: #5e97a2;
+
+  /* Tertiary warm — complements teal + white (premium highlights, ratings, badges) */
+  --color-accent-champagne: #c4a265;
+  --color-accent-champagne-light: #dbc484;
+  --color-accent-champagne-muted: rgba(196, 162, 101, 0.14);
+  --color-accent-champagne-glow: rgba(196, 162, 101, 0.35);
   --color-text-primary: #f6f6f6;
   --color-text-secondary: #9ca3af;
   --color-text-muted: #6b7280;
 
   --color-background: #050505;
   --color-foreground: #f6f6f6;
-  --color-primary: #8dff4d;
-  --color-primary-foreground: #050505;
+  --color-primary: var(--color-accent-primary);
+  --color-primary-foreground: #f6f6f6;
   --color-secondary: #0a0a0a;
   --color-secondary-foreground: #f6f6f6;
   --color-muted: rgba(255, 255, 255, 0.04);
@@ -24,7 +39,7 @@
   --color-accent: rgba(255, 255, 255, 0.05);
   --color-accent-foreground: #f6f6f6;
   --color-input: rgba(255, 255, 255, 0.08);
-  --color-ring: rgba(141, 255, 77, 0.4);
+  --color-ring: var(--color-accent-glow);
 
   --font-heading: var(--font-space-grotesk);
   --font-body: var(--font-inter);
@@ -45,6 +60,17 @@
 
   body {
     background-color: var(--color-bg-primary);
+    background-image:
+      radial-gradient(
+        ellipse 90% 60% at 50% -30%,
+        rgba(8, 95, 112, 0.07),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 100% 0%,
+        rgba(196, 162, 101, 0.04),
+        transparent 50%
+      );
     color: var(--color-text-primary);
     font-family: var(--font-body), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;

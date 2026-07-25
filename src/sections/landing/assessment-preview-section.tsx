@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Container, Section } from "@/components/layout";
 import { AnimatedSectionHeader } from "@/components/motion";
 import { CTAButton } from "@/components/buttons/cta-button";
+import { MemberPreviewGate } from "@/components/membership/member-preview-gate";
 import { panelSwap, transition } from "@/animations";
 import {
   assessmentActivityLevels,
@@ -24,6 +25,8 @@ import {
   lbFromKg,
 } from "@/lib/bmi";
 import { cn } from "@/lib/utils";
+import { useMemberAccess } from "@/hooks/use-member-access";
+import { useUserDataStore } from "@/stores/user-data-store";
 
 interface AssessmentPreviewSectionProps {
   headline: string;
@@ -136,7 +139,7 @@ function OptionCard({
           className={cn(
             "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors",
             selected
-              ? "border-accent-green bg-accent-green text-bg-primary"
+              ? "border-accent-green bg-accent-green text-text-primary"
               : "border-white/[0.12] bg-transparent",
           )}
         >
@@ -222,6 +225,8 @@ export function AssessmentPreviewSection({
   duration,
   cta,
 }: AssessmentPreviewSectionProps) {
+  const { isMember, user } = useMemberAccess();
+  const saveAssessment = useUserDataStore((state) => state.saveAssessment);
   const [stepIndex, setStepIndex] = useState(0);
   const [state, setState] = useState<AssessmentState>(DEFAULT_STATE);
 
@@ -287,7 +292,24 @@ export function AssessmentPreviewSection({
 
   const goNext = () => {
     if (!canContinue) return;
-    setStepIndex((index) => Math.min(index + 1, assessmentStepsMeta.length - 1));
+    const nextIndex = Math.min(stepIndex + 1, assessmentStepsMeta.length - 1);
+    const nextStep = assessmentStepsMeta[nextIndex];
+
+    if (nextStep?.id === "results" && isMember && user && bmi !== null) {
+      saveAssessment(user.id, {
+        unitSystem: state.unitSystem,
+        heightCm: state.heightCm,
+        weightKg: state.weightKg,
+        age: state.age,
+        targetWeightKg: state.targetWeightKg,
+        goalId: state.goalId,
+        activityId: state.activityId,
+        bmi,
+        completedAt: new Date().toISOString(),
+      });
+    }
+
+    setStepIndex(nextIndex);
   };
 
   const goBack = () => {
@@ -527,77 +549,85 @@ export function AssessmentPreviewSection({
                   )}
 
                   {step?.id === "results" && bmi !== null && (
-                    <div className="space-y-8">
-                      <div>
-                        <h3 className="font-heading text-2xl font-semibold tracking-tight">
-                          Your baseline profile
-                        </h3>
-                        <p className="mt-2 max-w-lg text-sm leading-relaxed text-text-secondary">
-                          A starting snapshot — your coach refines this after onboarding.
-                        </p>
-                      </div>
+                    <MemberPreviewGate
+                      className="rounded-xl"
+                      title="Your personalized profile"
+                      description="Complete the steps above, then sign in to reveal your BMI summary, recommended pillar path, and saved results."
+                      primaryCta={{ label: "Sign in to reveal", href: "/login" }}
+                      secondaryCta={{ label: "View memberships", href: "/pricing" }}
+                    >
+                      <div className="space-y-8">
+                        <div>
+                          <h3 className="font-heading text-2xl font-semibold tracking-tight">
+                            Your baseline profile
+                          </h3>
+                          <p className="mt-2 max-w-lg text-sm leading-relaxed text-text-secondary">
+                            A starting snapshot — your coach refines this after onboarding.
+                          </p>
+                        </div>
 
-                      <div className="grid gap-4 sm:grid-cols-3">
-                        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-                          <p className="text-[11px] tracking-wide text-text-muted uppercase">BMI</p>
-                          <p className="mt-2 font-mono text-3xl font-semibold">{bmi.toFixed(1)}</p>
-                          <p className="mt-1 text-sm text-accent-green">
-                            {getBmiLabel(getBmiCategory(bmi))}
-                          </p>
+                        <div className="grid gap-4 sm:grid-cols-3">
+                          <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                            <p className="text-[11px] tracking-wide text-text-muted uppercase">BMI</p>
+                            <p className="mt-2 font-mono text-3xl font-semibold">{bmi.toFixed(1)}</p>
+                            <p className="mt-1 text-sm text-accent-green">
+                              {getBmiLabel(getBmiCategory(bmi))}
+                            </p>
+                          </div>
+                          <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                            <p className="text-[11px] tracking-wide text-text-muted uppercase">
+                              Current
+                            </p>
+                            <p className="mt-2 font-mono text-3xl font-semibold">
+                              {state.unitSystem === "metric"
+                                ? `${state.weightKg.toFixed(1)}`
+                                : lbFromKg(state.weightKg).toFixed(0)}
+                            </p>
+                            <p className="mt-1 text-sm text-text-secondary">
+                              {state.unitSystem === "metric" ? "kg" : "lb"}
+                            </p>
+                          </div>
+                          <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                            <p className="text-[11px] tracking-wide text-text-muted uppercase">
+                              Target
+                            </p>
+                            <p className="mt-2 font-mono text-3xl font-semibold">
+                              {state.unitSystem === "metric"
+                                ? `${state.targetWeightKg.toFixed(1)}`
+                                : lbFromKg(state.targetWeightKg).toFixed(0)}
+                            </p>
+                            <p className="mt-1 text-sm text-text-secondary">
+                              {state.unitSystem === "metric" ? "kg" : "lb"}
+                            </p>
+                          </div>
                         </div>
-                        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-                          <p className="text-[11px] tracking-wide text-text-muted uppercase">
-                            Current
-                          </p>
-                          <p className="mt-2 font-mono text-3xl font-semibold">
-                            {state.unitSystem === "metric"
-                              ? `${state.weightKg.toFixed(1)}`
-                              : lbFromKg(state.weightKg).toFixed(0)}
-                          </p>
-                          <p className="mt-1 text-sm text-text-secondary">
-                            {state.unitSystem === "metric" ? "kg" : "lb"}
-                          </p>
-                        </div>
-                        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-                          <p className="text-[11px] tracking-wide text-text-muted uppercase">
-                            Target
-                          </p>
-                          <p className="mt-2 font-mono text-3xl font-semibold">
-                            {state.unitSystem === "metric"
-                              ? `${state.targetWeightKg.toFixed(1)}`
-                              : lbFromKg(state.targetWeightKg).toFixed(0)}
-                          </p>
-                          <p className="mt-1 text-sm text-text-secondary">
-                            {state.unitSystem === "metric" ? "kg" : "lb"}
-                          </p>
-                        </div>
-                      </div>
 
-                      <div className="rounded-xl border border-accent-green/20 bg-accent-green/[0.04] p-5">
-                        <p className="text-[11px] font-medium tracking-[0.14em] text-accent-green uppercase">
-                          Recommended path
-                        </p>
-                        <h4 className="mt-2 text-lg font-semibold">{recommendation.title}</h4>
-                        <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary">
-                          {recommendation.copy}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {recommendation.pillars.map((pillar) => (
-                            <span
-                              key={pillar}
-                              className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs text-text-secondary"
-                            >
-                              {pillar}
-                            </span>
-                          ))}
+                        <div className="rounded-xl border border-accent-champagne/20 bg-accent-champagne-muted p-5">
+                          <p className="text-[11px] font-medium tracking-[0.14em] text-accent-champagne uppercase">
+                            Recommended path
+                          </p>
+                          <h4 className="mt-2 text-lg font-semibold">{recommendation.title}</h4>
+                          <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary">
+                            {recommendation.copy}
+                          </p>
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {recommendation.pillars.map((pillar) => (
+                              <span
+                                key={pillar}
+                                className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs text-text-secondary"
+                              >
+                                {pillar}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-3">
+                          <CTAButton label={cta} href="/pricing" />
+                          <CTAButton label="Meet coaches" href="/coaches" variant="secondary" />
                         </div>
                       </div>
-
-                      <div className="flex flex-wrap gap-3">
-                        <CTAButton label={cta} href="/pricing" />
-                        <CTAButton label="Meet coaches" href="/coaches" variant="secondary" />
-                      </div>
-                    </div>
+                    </MemberPreviewGate>
                   )}
                 </m.div>
               </AnimatePresence>
@@ -617,7 +647,7 @@ export function AssessmentPreviewSection({
                     type="button"
                     onClick={goNext}
                     disabled={!canContinue}
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-green px-5 text-sm font-medium text-bg-primary transition-all hover:bg-[#9eff5f] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-green px-5 text-sm font-medium text-text-primary transition-all hover:bg-accent-primary-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4" />
@@ -635,7 +665,9 @@ export function AssessmentPreviewSection({
                     Restart assessment
                   </button>
                   <p className="mt-3 text-xs text-text-muted">
-                    Preview only — results are not saved.{" "}
+                    {isMember
+                      ? "Your results are saved to your profile."
+                      : "Sign in to save your profile and unlock personalized recommendations."}{" "}
                     <Link href="/pricing" className="text-accent-green/80 hover:text-accent-green">
                       View memberships
                     </Link>

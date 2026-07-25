@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container, Section } from "@/components/layout";
 import { AnimatedSectionHeader, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ProgressFill } from "@/components/motion/progress-fill";
+import { MemberPreviewGate } from "@/components/membership/member-preview-gate";
+import { useMemberAccess } from "@/hooks/use-member-access";
 import { cn } from "@/lib/utils";
 import { panelSwap, transition } from "@/animations";
 
@@ -170,12 +172,73 @@ function MealRow({ meal, index }: { meal: RegionalMeal; index: number }) {
   );
 }
 
+function RegionalMealPanel({
+  selected,
+  avgCalories,
+}: {
+  selected: NutritionRegion;
+  avgCalories: number;
+}) {
+  return (
+    <AnimatePresence mode="wait">
+      <m.div
+        key={selected.id}
+        variants={panelSwap}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        className="flex h-full min-h-0 flex-col overflow-hidden lg:absolute lg:inset-0"
+      >
+        <header className="shrink-0 border-b border-white/[0.06] px-6 pt-6 pb-6 sm:px-8 sm:pt-8 lg:px-8 lg:pt-8">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-medium tracking-[0.14em] text-accent-green uppercase">
+                {selected.cuisine}
+              </p>
+              <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+                {selected.name}
+              </h3>
+            </div>
+            <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center">
+              <span className="rounded-md border border-accent-green/20 bg-accent-green/[0.06] px-2.5 py-1 text-[10px] font-medium text-accent-green">
+                ~{avgCalories} kcal avg
+              </span>
+            </div>
+          </div>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-text-secondary">
+            {selected.description}
+          </p>
+        </header>
+
+        <div className="shrink-0 px-6 pt-6 sm:px-8 lg:px-8">
+          <p className="text-xs font-medium tracking-wide text-text-muted uppercase">
+            Recommended meals
+          </p>
+        </div>
+
+        <div
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-6 pb-6 sm:px-8 lg:px-8 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.14)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15 [&::-webkit-scrollbar-track]:bg-transparent"
+        >
+          <Stagger className="mt-4 space-y-3">
+            {selected.meals.map((meal, index) => (
+              <MealRow key={meal.id} meal={meal} index={index} />
+            ))}
+          </Stagger>
+        </div>
+      </m.div>
+    </AnimatePresence>
+  );
+}
+
 export function RegionalMealsSection({
   title,
   subtitle,
   regions,
   defaultRegionId,
 }: RegionalMealsSectionProps) {
+  const { isMember } = useMemberAccess();
   const [selectedId, setSelectedId] = useState(defaultRegionId);
   const activeTabRef = useRef<HTMLButtonElement>(null);
   const selected = regions.find((r) => r.id === selectedId) ?? regions[0];
@@ -217,38 +280,27 @@ export function RegionalMealsSection({
   return (
     <Section variant="bordered" id="regional">
       <Container size="wide">
-        <AnimatedSectionHeader eyebrow="Regional nutrition" title={title} subtitle={subtitle} />
+        <AnimatedSectionHeader
+          eyebrow="Regional nutrition"
+          title={title}
+          subtitle={subtitle}
+          className="max-w-3xl"
+        />
 
         <Reveal className="mt-12">
           <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-bg-elevated shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
             {/* Region selector */}
             <div className="border-b border-white/[0.06] bg-white/[0.015] px-3 py-3 sm:px-4">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <RegionNavButton
-                  direction="prev"
-                  onClick={goToPrevious}
-                  label="Previous region"
-                />
-
-                <div className="relative min-w-0 flex-1">
-                  <div className="flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {regions.map((region) => (
-                      <RegionTab
-                        key={region.id}
-                        label={region.name}
-                        active={region.id === selectedId}
-                        onClick={() => setSelectedId(region.id)}
-                        tabRef={activeTabRef}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <RegionNavButton
-                  direction="next"
-                  onClick={goToNext}
-                  label="Next region"
-                />
+              <div className="flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {regions.map((region) => (
+                  <RegionTab
+                    key={region.id}
+                    label={region.name}
+                    active={region.id === selectedId}
+                    onClick={() => setSelectedId(region.id)}
+                    tabRef={activeTabRef}
+                  />
+                ))}
               </div>
             </div>
 
@@ -262,59 +314,43 @@ export function RegionalMealsSection({
                   selectedName={selected.name}
                   selectedCuisine={selected.cuisine}
                 />
+
+                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center pl-3 sm:pl-4">
+                  <div className="pointer-events-auto">
+                    <RegionNavButton
+                      direction="prev"
+                      onClick={goToPrevious}
+                      label="Previous region"
+                    />
+                  </div>
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 flex items-center pr-3 sm:pr-4">
+                  <div className="pointer-events-auto">
+                    <RegionNavButton
+                      direction="next"
+                      onClick={goToNext}
+                      label="Next region"
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Recommendations panel — fixed height on desktop, meals scroll inside */}
               <div className="relative min-h-0 overflow-hidden lg:h-full">
-                <AnimatePresence mode="wait">
-                  <m.div
-                    key={selected.id}
-                    variants={panelSwap}
-                    initial="initial"
-                    animate="animate"
-                    exit="exit"
-                    className="flex h-full min-h-0 flex-col overflow-hidden lg:absolute lg:inset-0"
+                {isMember ? (
+                  <RegionalMealPanel selected={selected} avgCalories={avgCalories} />
+                ) : (
+                  <MemberPreviewGate
+                    className="h-full min-h-[420px] lg:absolute lg:inset-0"
+                    compact
+                    title="Your regional meal plan"
+                    description="Sign in to view macro-balanced meals tailored to your selected region and saved to your profile."
+                    primaryCta={{ label: "Sign in", href: "/login" }}
+                    secondaryCta={{ label: "View memberships", href: "/pricing" }}
                   >
-                    <header className="shrink-0 border-b border-white/[0.06] px-6 pt-6 pb-6 sm:px-8 sm:pt-8 lg:px-8 lg:pt-8">
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                          <p className="text-[11px] font-medium tracking-[0.14em] text-accent-green uppercase">
-                            {selected.cuisine}
-                          </p>
-                          <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
-                            {selected.name}
-                          </h3>
-                        </div>
-                        <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center">
-                          <span className="rounded-md border border-accent-green/20 bg-accent-green/[0.06] px-2.5 py-1 text-[10px] font-medium text-accent-green">
-                            ~{avgCalories} kcal avg
-                          </span>
-                        </div>
-                      </div>
-                      <p className="mt-4 max-w-xl text-sm leading-relaxed text-text-secondary">
-                        {selected.description}
-                      </p>
-                    </header>
-
-                    <div className="shrink-0 px-6 pt-6 sm:px-8 lg:px-8">
-                      <p className="text-xs font-medium tracking-wide text-text-muted uppercase">
-                        Recommended meals
-                      </p>
-                    </div>
-
-                    <div
-                      data-lenis-prevent
-                      data-lenis-prevent-wheel
-                      className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-6 pb-6 sm:px-8 lg:px-8 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.14)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15 [&::-webkit-scrollbar-track]:bg-transparent"
-                    >
-                      <Stagger className="mt-4 space-y-3">
-                        {selected.meals.map((meal, index) => (
-                          <MealRow key={meal.id} meal={meal} index={index} />
-                        ))}
-                      </Stagger>
-                    </div>
-                  </m.div>
-                </AnimatePresence>
+                    <RegionalMealPanel selected={selected} avgCalories={avgCalories} />
+                  </MemberPreviewGate>
+                )}
               </div>
             </div>
           </div>

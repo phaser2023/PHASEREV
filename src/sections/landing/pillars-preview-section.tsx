@@ -37,7 +37,7 @@ export function PillarsPreviewSection({
   pillars,
 }: PillarsPreviewSectionProps) {
   return (
-    <Section variant="bordered">
+    <Section variant="bordered" className="relative z-10 border-t-0 bg-bg-primary">
       <Container size="wide">
         <AnimatedSectionHeader eyebrow="Four pillars" title={title} subtitle={subtitle} />
 

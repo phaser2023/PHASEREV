@@ -18,7 +18,7 @@ export function CTAButton({
 }: CTAButtonProps) {
   const styles = {
     primary:
-      "bg-accent-green text-bg-primary hover:bg-[#9eff5f] active:bg-[#7ae63d]",
+      "bg-accent-green text-text-primary hover:bg-accent-primary-hover active:bg-accent-primary-active",
     secondary:
       "border border-white/[0.12] bg-transparent text-text-primary hover:bg-white/[0.04]",
     ghost: "text-text-secondary hover:text-text-primary",
@@ -33,7 +33,7 @@ export function CTAButton({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200",
+        "inline-flex items-center justify-center rounded-full font-medium tracking-tight transition-all duration-200",
         "hover:scale-[1.02] active:scale-[0.98]",
         styles[variant],
         sizes[size],

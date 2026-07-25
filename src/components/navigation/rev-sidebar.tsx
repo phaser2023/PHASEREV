@@ -46,7 +46,7 @@ export function RevSidebar({ siteName, navItems, collapsed }: RevSidebarProps) {
       )}
     >
       <div className="flex h-16 items-center gap-2 border-b border-white/5 px-4">
-        <div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-accent-green to-accent-cyan" />
+        <div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-accent-green to-accent-primary-light" />
         {!collapsed && (
           <span className="font-heading text-lg font-semibold">{siteName}</span>
         )}

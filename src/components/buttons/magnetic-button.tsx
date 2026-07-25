@@ -22,9 +22,11 @@ export function MagneticButton({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const styles = {
-    primary: "bg-[#8DFF4D] text-[#050505] hover:shadow-[0_0_40px_rgba(141,255,77,0.35)]",
-    secondary: "border border-white/15 bg-white/[0.04] text-[#F6F6F6] backdrop-blur-sm hover:bg-white/[0.08]",
-    ghost: "text-[#9CA3AF] hover:text-[#F6F6F6]",
+    primary:
+      "bg-accent-primary text-text-primary hover:bg-accent-primary-hover active:bg-accent-primary-active",
+    secondary:
+      "border border-white/[0.14] bg-white/[0.03] text-text-primary backdrop-blur-sm hover:border-white/[0.22] hover:bg-white/[0.06]",
+    ghost: "text-text-secondary hover:text-text-primary",
   };
 
   const handleMove = (e: React.MouseEvent) => {
@@ -37,14 +39,17 @@ export function MagneticButton({
   };
 
   return (
-    <m.div style={{ x: offset.x, y: offset.y }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+    <m.div
+      style={{ x: offset.x, y: offset.y }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    >
       <Link
         ref={ref}
         href={href}
         onMouseMove={handleMove}
         onMouseLeave={() => setOffset({ x: 0, y: 0 })}
         className={cn(
-          "inline-flex items-center justify-center rounded-full px-8 py-3.5 text-sm font-medium transition-all duration-300",
+          "inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-medium tracking-tight transition-colors duration-200",
           styles[variant],
           className,
         )}

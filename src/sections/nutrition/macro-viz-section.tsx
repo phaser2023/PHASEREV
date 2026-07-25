@@ -49,7 +49,7 @@ function MacroRing({
             cy="50"
             r="40"
             fill="none"
-            stroke="#8DFF4D"
+            stroke="#085F70"
             strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray={circumference}

@@ -23,14 +23,15 @@ function MembershipCard({ tier }: { tier: MembershipTier }) {
   return (
     <GlassCard
       hover={false}
-      glow={tier.highlighted ? "green" : "none"}
+      glow={tier.highlighted ? "champagne" : "none"}
       className={cn(
         "flex h-full flex-col",
-        tier.highlighted && "relative border-accent-green/25 bg-white/[0.04] lg:-mt-2 lg:mb-2 lg:py-8",
+        tier.highlighted &&
+          "relative border-accent-champagne/20 bg-white/[0.04] lg:-mt-2 lg:mb-2 lg:py-8",
       )}
     >
       {tier.highlighted && (
-        <span className="mb-4 inline-flex w-fit rounded-md bg-accent-green/10 px-2.5 py-1 text-xs font-medium text-accent-green">
+        <span className="mb-4 inline-flex w-fit rounded-md border border-accent-champagne/20 bg-accent-champagne-muted px-2.5 py-1 text-xs font-medium text-accent-champagne">
           Recommended
         </span>
       )}

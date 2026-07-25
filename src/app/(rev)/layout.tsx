@@ -13,7 +13,6 @@ export default function RevLayout({ children }: RevLayoutProps) {
       siteName={siteMeta.name}
       navItems={revNavItems}
       greeting={dashboardOverview.greeting}
-      memberName={dashboardOverview.memberName}
     >
       {children}
     </RevShell>

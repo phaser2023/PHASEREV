@@ -53,7 +53,7 @@ function CoachProfileCard({ coach, reversed }: { coach: CoachProfile; reversed: 
           className={`flex flex-col justify-center p-6 lg:p-10 ${reversed ? "lg:order-1" : ""}`}
         >
           <div className="flex items-center gap-2 text-sm text-text-secondary">
-            <Star className="h-4 w-4 fill-accent-green text-accent-green" />
+            <Star className="h-4 w-4 fill-accent-champagne text-accent-champagne" />
             <span className="font-mono font-medium">{coach.rating}</span>
             <span>· {coach.sessions.toLocaleString()} sessions</span>
           </div>

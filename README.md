@@ -7,6 +7,7 @@ Premium wellness platform frontend — **V2 MVP (hardcoded review build)**.
 | Doc | Purpose |
 |-----|---------|
 | [CLIENT_GUIDE_V2.md](./CLIENT_GUIDE_V2.md) | **Current** client guide — pages, sections, what's interactive |
+| [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md) | **Connect frontend to backend** — sections, storage, API, phases |
 | [CLIENT_GUIDE_V1.md](./CLIENT_GUIDE_V1.md) | Archived V1 guide |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | System design — layouts, globe, assessment, routing |
 | [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md) | Iteration history, decisions, debugging |
@@ -37,6 +38,8 @@ pnpm run build
 
 **Content:** All copy lives in `src/constants/` — pages import constants, sections receive props.
 
-**Interactive previews (V2):** Homepage assessment wizard (4 steps, no save); nutrition regional SVG globe (14 regions).
+**Interactive previews (V2):** Homepage assessment wizard; nutrition regional SVG globe; **demo member sign-in** for personalized data.
 
-**Not in MVP:** Supabase, auth, APIs, admin, config system, saved assessment results.
+**Member preview:** Demo login (`demo@phaserev.com` / `demo1234`) unlocks gated UI and stores profile data in browser localStorage until backend is connected. See [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md).
+
+**Not in MVP:** Real backend API, database, payments, production auth.

@@ -58,13 +58,13 @@ export function FeatureComparisonSection({
                       className={cn(
                         "px-5 py-4 text-center text-xs font-medium",
                         tier === "Performance"
-                          ? "bg-accent-green/[0.04] text-text-primary"
+                          ? "bg-accent-champagne-muted text-text-primary"
                           : "text-text-muted",
                       )}
                     >
                       {tier}
                       {tier === "Performance" && (
-                        <span className="mt-1 block text-[10px] font-normal text-accent-green">
+                        <span className="mt-1 block text-[10px] font-normal text-accent-champagne">
                           Popular
                         </span>
                       )}
@@ -87,7 +87,7 @@ export function FeatureComparisonSection({
                     <td className="px-5 py-4 text-center">
                       <CellValue value={row.essential} />
                     </td>
-                    <td className="bg-accent-green/[0.02] px-5 py-4 text-center">
+                    <td className="bg-accent-champagne-muted px-5 py-4 text-center">
                       <CellValue value={row.performance} />
                     </td>
                     <td className="px-5 py-4 text-center">

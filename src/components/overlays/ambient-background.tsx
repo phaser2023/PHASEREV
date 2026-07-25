@@ -18,7 +18,7 @@ export function AmbientBackground({
       <m.div
         animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute -top-1/4 -left-1/4 h-[600px] w-[600px] rounded-full bg-[#8DFF4D]/[0.04] blur-[120px]"
+        className="absolute -top-1/4 -left-1/4 h-[600px] w-[600px] rounded-full bg-[#085F70]/[0.04] blur-[120px]"
       />
       <m.div
         animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
@@ -31,7 +31,7 @@ export function AmbientBackground({
           <m.div
             animate={{ opacity: [0.2, 0.5, 0.2] }}
             transition={{ duration: 8, repeat: Infinity }}
-            className="absolute bottom-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-[#8DFF4D]/[0.06] blur-[80px]"
+            className="absolute bottom-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-[#085F70]/[0.06] blur-[80px]"
           />
           {Array.from({ length: 24 }).map((_, i) => (
             <m.span

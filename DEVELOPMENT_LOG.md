@@ -1032,3 +1032,60 @@ pnpm run dev         # / and /rev-nutrition#regional
 ---
 
 *Last updated: 2026-07-01*
+
+---
+
+### Iteration 21 — Frontend member auth, user data & preview gates
+
+**Date:** 2026-07-23  
+**Goal:** Segregate user-specific UI from public marketing; demo sign-in for validation; document backend integration path.
+
+#### Auth layer
+
+| File | Purpose |
+|------|---------|
+| `constants/test-auth.ts` | Demo credentials + test user object |
+| `lib/auth.ts` | `validateMemberCredentials()` stub |
+| `stores/session-store.ts` | Persisted session (Zustand) |
+| `sections/login/login-section.tsx` | Working login + demo credential helper |
+| `components/navigation/rev-auth-guard.tsx` | Protects `/rev/*` routes |
+| `hooks/use-member-access.ts` | `useMemberAccess()`, `useUserProfile()` |
+
+#### User data layer
+
+| File | Purpose |
+|------|---------|
+| `types/user-profile.ts` | `UserProfileData`, `SavedAssessment`, etc. |
+| `stores/user-data-store.ts` | Per-user profile in localStorage (`phase-rev-user-data`) |
+
+#### UI gating
+
+| File | Purpose |
+|------|---------|
+| `components/membership/member-preview-gate.tsx` | Blur + CTA overlay for visitors |
+
+#### Gated sections
+
+- Nutrition hero dashboard, regional meal panel, nutrition command center
+- Assessment results (step 4)
+- Mental mood tracker
+- Rev overview (route-level auth)
+
+#### Documentation
+
+- **FRONTEND_BACKEND_INTEGRATION.md** — canonical frontend ↔ backend integration reference
+- Updated README, ARCHITECTURE, CLIENT_GUIDE_V2, DEVELOPMENT_LOG
+
+#### Demo account
+
+- Email: `demo@phaserev.com` / Password: `demo1234`
+
+#### Verification
+
+```bash
+pnpm run typecheck   # exit 0
+```
+
+---
+
+*Last updated: 2026-07-23*

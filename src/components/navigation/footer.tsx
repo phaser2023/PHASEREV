@@ -52,13 +52,13 @@ function FooterWatermark({ siteName }: { siteName: string }) {
       className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center select-none"
     >
       <p
-        className="font-heading whitespace-nowrap text-[clamp(5rem,22vw,18rem)] font-black leading-[0.85] tracking-[-0.04em] translate-y-[25%] bg-gradient-to-t from-white/[0.09] via-white/[0.06] to-white/[0.02] bg-clip-text text-transparent [text-shadow:0_0_100px_rgba(141,255,77,0.06)] blur-[0.4px]"
+        className="font-heading whitespace-nowrap text-[clamp(5rem,22vw,18rem)] font-black leading-[0.85] tracking-[-0.04em] translate-y-[25%] bg-gradient-to-t from-white/[0.09] via-white/[0.06] to-white/[0.02] bg-clip-text text-transparent [text-shadow:0_0_100px_rgba(8, 95, 112,0.06)] blur-[0.4px]"
       >
         {brandFirst}
         {brandSecond && (
           <>
             {" "}
-            <span className="text-accent-green/20 [text-shadow:0_0_100px_rgba(141,255,77,0.15)]">
+            <span className="text-accent-green/20 [text-shadow:0_0_100px_rgba(8, 95, 112,0.15)]">
               {brandSecond}
             </span>
           </>

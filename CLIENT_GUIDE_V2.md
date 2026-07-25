@@ -4,7 +4,7 @@ A client-facing overview of the current review build: what each page does, what 
 
 **Version:** 2 (MVP review build, updated July 2026)  
 **Supersedes:** [CLIENT_GUIDE_V1.md](./CLIENT_GUIDE_V1.md)  
-**Technical docs:** [ARCHITECTURE.md](./ARCHITECTURE.md) · [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)
+**Technical docs:** [ARCHITECTURE.md](./ARCHITECTURE.md) · [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md) · [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md)
 
 ---
 
@@ -20,21 +20,47 @@ All coach profiles, meal data, pricing, and dashboard stats are **sample content
 |------|----|----|
 | **Homepage assessment** | Static preview cards | **4-step interactive wizard** — height, weight, BMI, target weight, goals, activity, results |
 | **Nutrition regional meals** | Meal cards only | **Interactive SVG globe** — 14 regions, country highlights, chevron navigation |
-| **Brand tagline** | Holistic wellness & performance | **Built for your next phase** |
+| **Brand tagline** | Holistic wellness & performance | **Rework, rebuild, recharge** |
 | **Homepage order** | Pillars → Ecosystem → Assessment | Pillars → **Assessment** → Ecosystem |
 | **Globe tech** | N/A | SVG + d3-geo (no WebGL / Cobe) |
+| **Member preview** | N/A | Demo sign-in + blurred gates on personalized sections |
 
 ### What Is Still Not Live
 
 | Not built yet | Meaning |
 |---------------|---------|
-| User accounts / auth backend | Login is visual only |
+| Production auth backend | Demo login only — see [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md) |
 | Payments | Pricing CTAs lead to login or pricing, not checkout |
-| Saved assessment results | Wizard is preview-only; answers are not persisted |
+| Server-side data | Profile saved in browser localStorage until API connected |
 | CMS / admin | Content edited in code (`src/constants/`) |
 | Live coach booking | Coach pages are for trust and discovery |
 | Full member app | Only `/rev/overview` is built; other sidebar items are disabled |
 | Hero video asset | Code references `/herophaserev.mp4`; add file under `public/` when ready |
+
+### Demo member (frontend validation)
+
+| Email | Password |
+|-------|------------|
+| `demo@phaserev.com` | `demo1234` |
+
+Sign in unlocks personalized nutrition dashboard, regional meal plans, assessment results, mood logging, and `/rev/overview`. Data persists in the browser until you clear localStorage.
+
+---
+
+## Member-only vs public content
+
+Visitors see full marketing pages. **Personalized** sections (your macros, meal log, assessment results, mood journal, Rev dashboard) are blurred with a sign-in prompt until the demo member (or future real account) is authenticated.
+
+| Page / section | Public | Members only |
+|----------------|--------|--------------|
+| Nutrition hero dashboard | Blurred preview | Live profile data |
+| Regional globe | Globe + region tabs | Meal recommendations panel |
+| Nutrition command center | Blurred preview | Macros, hydration, meal log |
+| Homepage assessment | Steps 1–3 | Step 4 results + save |
+| Mental mood tracker | Breathing exercise | Mood journal |
+| `/rev/overview` | Redirect to login | Full dashboard |
+
+Details for developers: [FRONTEND_BACKEND_INTEGRATION.md](./FRONTEND_BACKEND_INTEGRATION.md)
 
 ---
 
@@ -49,8 +75,8 @@ Phase Rev is a **performance membership** across four connected pillars — not 
 | **Rev Nutrition** | Meal plans, macros, hydration, regional eating |
 | **Mental Wellness** | Meditation, mood, mindfulness |
 
-**Site tagline (navbar / preloader):** *Built for your next phase*  
-**Hero badge:** *Performance membership*
+**Site tagline (navbar / preloader):** *Rework, rebuild, recharge*  
+**Hero badge:** *Holistic wellness*
 
 ---
 
@@ -174,7 +200,7 @@ All marketing copy and sample data live in `src/constants/`:
 | Element | Choice |
 |---------|--------|
 | Background | Dark (`#050505` / elevated surfaces) |
-| Accent | Green `#8dff4d` |
+| Accent | Electric blue `#446ee6` (glowy, with cyan secondary `#52b8f0`) |
 | Headings | Space Grotesk |
 | Body | Inter |
 | Numbers / metrics | JetBrains Mono |
