@@ -1,45 +1,126 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Bright (default fallback before hydration prefers dark via next-themes) ── */
+:root {
+  --bg-primary: #f3f6f6;
+  --bg-secondary: #e8eeee;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(8, 30, 36, 0.04);
+  --border: rgba(8, 30, 36, 0.1);
+  --border-strong: rgba(8, 30, 36, 0.16);
+
+  --accent-primary: #085f70;
+  --accent-primary-hover: #0a7388;
+  --accent-primary-active: #064451;
+  --accent-primary-light: #3e828f;
+  --accent-glow: rgba(8, 95, 112, 0.28);
+  --accent-cyan: #2f7f8c;
+  --accent-champagne: #a8843f;
+  --accent-champagne-light: #c4a265;
+  --accent-champagne-muted: rgba(168, 132, 63, 0.14);
+  --accent-champagne-glow: rgba(168, 132, 63, 0.3);
+
+  --text-primary: #0b1416;
+  --text-secondary: #4b5c61;
+  --text-muted: #7a8a8e;
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #f6f6f6;
+  --secondary: var(--bg-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: rgba(8, 30, 36, 0.06);
+  --muted-foreground: var(--text-secondary);
+  --accent: rgba(8, 95, 112, 0.08);
+  --accent-foreground: var(--text-primary);
+  --input: rgba(8, 30, 36, 0.12);
+  --ring: var(--accent-glow);
+
+  --body-glow-primary: rgba(8, 95, 112, 0.08);
+  --body-glow-secondary: rgba(168, 132, 63, 0.05);
+}
+
+/* ── Night ── */
+html.dark {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  --accent-primary: #085f70;
+  --accent-primary-hover: #3e828f;
+  --accent-primary-active: #064451;
+  --accent-primary-light: #77a7b0;
+  --accent-glow: rgba(8, 95, 112, 0.45);
+  --accent-cyan: #5e97a2;
+  --accent-champagne: #c4a265;
+  --accent-champagne-light: #dbc484;
+  --accent-champagne-muted: rgba(196, 162, 101, 0.14);
+  --accent-champagne-glow: rgba(196, 162, 101, 0.35);
+
+  --text-primary: #f6f6f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #f6f6f6;
+  --secondary: var(--bg-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: rgba(255, 255, 255, 0.04);
+  --muted-foreground: var(--text-secondary);
+  --accent: rgba(255, 255, 255, 0.05);
+  --accent-foreground: var(--text-primary);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: var(--accent-glow);
+
+  --body-glow-primary: rgba(8, 95, 112, 0.07);
+  --body-glow-secondary: rgba(196, 162, 101, 0.04);
+}
+
 @theme inline {
-  --color-bg-primary: #050505;
-  --color-bg-secondary: #0a0a0a;
-  --color-bg-elevated: #111111;
-  --color-bg-card: rgba(255, 255, 255, 0.03);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-card: var(--bg-card);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
 
-  /* Primary accent — deep teal */
-  --color-accent-primary: #085f70;
-  --color-accent-primary-hover: #3e828f;
-  --color-accent-primary-active: #064451;
-  --color-accent-primary-light: #77a7b0;
-  --color-accent-glow: rgba(8, 95, 112, 0.45);
-  --color-accent-green: var(--color-accent-primary);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-primary-active: var(--accent-primary-active);
+  --color-accent-primary-light: var(--accent-primary-light);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-green: var(--accent-primary);
+  --color-accent-cyan: var(--accent-cyan);
 
-  /* Secondary cool — mental wellness, data viz */
-  --color-accent-cyan: #5e97a2;
+  --color-accent-champagne: var(--accent-champagne);
+  --color-accent-champagne-light: var(--accent-champagne-light);
+  --color-accent-champagne-muted: var(--accent-champagne-muted);
+  --color-accent-champagne-glow: var(--accent-champagne-glow);
 
-  /* Tertiary warm — complements teal + white (premium highlights, ratings, badges) */
-  --color-accent-champagne: #c4a265;
-  --color-accent-champagne-light: #dbc484;
-  --color-accent-champagne-muted: rgba(196, 162, 101, 0.14);
-  --color-accent-champagne-glow: rgba(196, 162, 101, 0.35);
-  --color-text-primary: #f6f6f6;
-  --color-text-secondary: #9ca3af;
-  --color-text-muted: #6b7280;
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
 
-  --color-background: #050505;
-  --color-foreground: #f6f6f6;
-  --color-primary: var(--color-accent-primary);
-  --color-primary-foreground: #f6f6f6;
-  --color-secondary: #0a0a0a;
-  --color-secondary-foreground: #f6f6f6;
-  --color-muted: rgba(255, 255, 255, 0.04);
-  --color-muted-foreground: #9ca3af;
-  --color-accent: rgba(255, 255, 255, 0.05);
-  --color-accent-foreground: #f6f6f6;
-  --color-input: rgba(255, 255, 255, 0.08);
-  --color-ring: var(--color-accent-glow);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
   --font-heading: var(--font-space-grotesk);
   --font-body: var(--font-inter);
@@ -50,31 +131,36 @@
   *,
   *::before,
   *::after {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: auto;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    background-color: var(--color-bg-primary);
+    background-color: var(--bg-primary);
     background-image:
       radial-gradient(
         ellipse 90% 60% at 50% -30%,
-        rgba(8, 95, 112, 0.07),
+        var(--body-glow-primary),
         transparent 55%
       ),
       radial-gradient(
         ellipse 60% 40% at 100% 0%,
-        rgba(196, 162, 101, 0.04),
+        var(--body-glow-secondary),
         transparent 50%
       );
-    color: var(--color-text-primary);
+    color: var(--text-primary);
     font-family: var(--font-body), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   h1,
@@ -88,16 +174,77 @@
   }
 }
 
+/*
+ * Bright-mode compatibility for dark-first white/black opacity utilities.
+ * Keeps existing classnames readable without rewriting every surface.
+ */
+html:not(.dark) :is(
+  .border-white\/5,
+  .border-white\/\[0\.04\],
+  .border-white\/\[0\.05\],
+  .border-white\/\[0\.06\],
+  .border-white\/\[0\.07\],
+  .border-white\/\[0\.08\],
+  .border-white\/\[0\.1\],
+  .border-white\/\[0\.10\],
+  .border-white\/\[0\.12\],
+  .border-white\/\[0\.14\],
+  .border-white\/\[0\.15\]
+) {
+  border-color: rgba(8, 30, 36, 0.1);
+}
+
+html:not(.dark) :is(
+  .bg-white\/\[0\.01\],
+  .bg-white\/\[0\.015\],
+  .bg-white\/\[0\.02\],
+  .bg-white\/\[0\.025\],
+  .bg-white\/\[0\.03\],
+  .bg-white\/\[0\.035\],
+  .bg-white\/\[0\.04\],
+  .bg-white\/\[0\.05\],
+  .bg-white\/\[0\.06\],
+  .bg-white\/\[0\.07\],
+  .bg-white\/\[0\.08\]
+) {
+  background-color: rgba(8, 30, 36, 0.04);
+}
+
+html:not(.dark) :is(
+  .bg-black\/25,
+  .bg-black\/30,
+  .bg-black\/40
+) {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+html:not(.dark) :is(
+  .divide-white\/\[0\.06\],
+  .divide-y
+) > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(8, 30, 36, 0.1);
+}
+
+html:not(.dark) :is(
+  .from-\[\#030303\],
+  .via-\[\#030303\]\/90,
+  .bg-\[\#030303\]
+) {
+  --tw-gradient-from: #e8eeee var(--tw-gradient-from-position);
+  --tw-gradient-via: #e8eeee;
+  background-color: #e8eeee;
+}
+
 @layer utilities {
   .surface {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: 1rem;
   }
 
   .surface-elevated {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
     border-radius: 1rem;
   }
 

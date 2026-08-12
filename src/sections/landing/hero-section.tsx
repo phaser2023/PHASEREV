@@ -8,6 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { useTheme } from "next-themes";
 import { Container } from "@/components/layout";
 import { MagneticButton } from "@/components/buttons/magnetic-button";
 import { AnimatedCounter } from "@/components/overlays/animated-counter";
@@ -44,6 +45,8 @@ export function HeroSection({
   stats,
 }: HeroSectionProps) {
   const reduced = useReducedMotion();
+  const { resolvedTheme } = useTheme();
+  const isLight = resolvedTheme === "light";
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -72,30 +75,53 @@ export function HeroSection({
       <m.div style={{ y: bgY }} className="absolute inset-0 will-change-transform">
         <Lightfall
           colors={[...LIGHTFALL_COLORS]}
-          backgroundColor="#042A32"
+          backgroundColor={isLight ? "#9BC4CC" : "#042A32"}
           speed={0.7}
-          streakCount={6}
+          streakCount={isLight ? 4 : 6}
           streakWidth={1}
           streakLength={1}
-          glow={1}
+          glow={isLight ? 0.7 : 1}
           density={0.8}
           twinkle={0.8}
           zoom={2.4}
-          backgroundGlow={0.7}
-          opacity={1}
+          backgroundGlow={isLight ? 0.45 : 0.7}
+          opacity={isLight ? 0.85 : 1}
           mouseInteraction={!reduced}
           mouseStrength={0.7}
           mouseRadius={0.7}
           paused={!!reduced}
+          mixBlendMode={isLight ? "multiply" : undefined}
         />
-        <div className="pointer-events-none absolute inset-0 bg-bg-primary/45" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bg-primary/45 via-bg-primary/35 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.25)_0%,rgba(5,5,5,0.55)_100%)]" />
+        <div
+          className={
+            isLight
+              ? "pointer-events-none absolute inset-0 bg-bg-primary/20"
+              : "pointer-events-none absolute inset-0 bg-bg-primary/45"
+          }
+        />
+        <div
+          className={
+            isLight
+              ? "pointer-events-none absolute inset-0 bg-gradient-to-b from-bg-primary/25 via-bg-primary/10 to-transparent"
+              : "pointer-events-none absolute inset-0 bg-gradient-to-b from-bg-primary/50 via-bg-primary/35 to-transparent"
+          }
+        />
+        <div
+          className={
+            isLight
+              ? "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(243,246,246,0.05)_0%,rgba(243,246,246,0.35)_100%)]"
+              : "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.25)_0%,rgba(5,5,5,0.55)_100%)]"
+          }
+        />
       </m.div>
 
       <m.div
         style={{ opacity: veilOpacity }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[55%] bg-gradient-to-b from-transparent via-bg-primary/75 to-bg-primary"
+        className={
+          isLight
+            ? "pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[55%] bg-gradient-to-b from-transparent via-bg-primary/45 to-bg-primary"
+            : "pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[55%] bg-gradient-to-b from-transparent via-bg-primary/75 to-bg-primary"
+        }
       />
 
       <Container

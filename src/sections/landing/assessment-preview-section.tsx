@@ -33,6 +33,8 @@ interface AssessmentPreviewSectionProps {
   subheadline: string;
   duration: string;
   cta: string;
+  hideHeader?: boolean;
+  embedded?: boolean;
 }
 
 type UnitSystem = "metric" | "imperial";
@@ -139,7 +141,7 @@ function OptionCard({
           className={cn(
             "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors",
             selected
-              ? "border-accent-green bg-accent-green text-text-primary"
+              ? "border-accent-green bg-accent-green text-primary-foreground"
               : "border-white/[0.12] bg-transparent",
           )}
         >
@@ -224,6 +226,8 @@ export function AssessmentPreviewSection({
   subheadline,
   duration,
   cta,
+  hideHeader = false,
+  embedded = false,
 }: AssessmentPreviewSectionProps) {
   const { isMember, user } = useMemberAccess();
   const saveAssessment = useUserDataStore((state) => state.saveAssessment);
@@ -316,22 +320,37 @@ export function AssessmentPreviewSection({
     setStepIndex((index) => Math.max(index - 1, 0));
   };
 
-  return (
-    <Section variant="muted" id="assessment">
-      <Container size="wide">
+  const content = (
+    <>
+      {!hideHeader && (
         <AnimatedSectionHeader eyebrow="Assessment" title={headline} subtitle={subheadline} />
+      )}
 
-        <m.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 overflow-hidden rounded-2xl border border-white/[0.08] bg-bg-elevated shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
-          id="assessment-start"
+      <m.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className={cn(
+          "overflow-hidden rounded-lg border border-white/[0.08] bg-[#0c1012] shadow-[0_24px_80px_rgba(0,0,0,0.35)]",
+          hideHeader ? "mt-0" : "mt-12",
+          embedded && "flex h-full min-h-0 flex-col",
+        )}
+        id="assessment-start"
+      >
+        <div
+          className={cn(
+            "grid lg:grid-cols-[240px_minmax(0,1fr)]",
+            embedded && "h-full min-h-0 flex-1",
+          )}
         >
-          <div className="grid lg:grid-cols-[280px_minmax(0,1fr)]">
-            {/* Step rail */}
-            <aside className="border-b border-white/[0.06] bg-white/[0.015] p-6 lg:border-r lg:border-b-0 lg:p-8">
+          {/* Step rail */}
+          <aside
+            className={cn(
+              "border-b border-white/[0.06] bg-white/[0.015] p-4 lg:border-r lg:border-b-0 lg:p-6",
+              embedded && "min-h-0 overflow-y-auto",
+            )}
+          >
               <div className="flex items-center justify-between text-xs text-text-muted">
                 <span>{duration}</span>
                 <span className="font-mono">
@@ -391,7 +410,12 @@ export function AssessmentPreviewSection({
             </aside>
 
             {/* Step panel */}
-            <div className="flex min-h-[480px] flex-col p-6 sm:p-8 lg:p-10">
+            <div
+              className={cn(
+                "flex flex-col p-4 sm:p-6 lg:p-8",
+                embedded ? "min-h-0 flex-1 overflow-y-auto" : "min-h-[480px]",
+              )}
+            >
               <AnimatePresence mode="wait">
                 <m.div
                   key={step?.id}
@@ -647,7 +671,7 @@ export function AssessmentPreviewSection({
                     type="button"
                     onClick={goNext}
                     disabled={!canContinue}
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-green px-5 text-sm font-medium text-text-primary transition-all hover:bg-accent-primary-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent-green px-5 text-sm font-medium text-primary-foreground transition-all hover:bg-accent-primary-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4" />
@@ -677,7 +701,16 @@ export function AssessmentPreviewSection({
             </div>
           </div>
         </m.div>
-      </Container>
+    </>
+  );
+
+  if (embedded) {
+    return <div className="h-full min-h-0">{content}</div>;
+  }
+
+  return (
+    <Section variant="muted" id="assessment">
+      <Container size="wide">{content}</Container>
     </Section>
   );
 }

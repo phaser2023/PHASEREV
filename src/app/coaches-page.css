@@ -1,0 +1,170 @@
+.coaches-page {
+  --coach-bg: #050607;
+  --coach-bg-elevated: #080a0c;
+  --coach-bg-panel: #0c1012;
+  --coach-text: #f4f5f5;
+  --coach-text-secondary: #92999f;
+  --coach-accent: #00a9c7;
+  --coach-accent-bright: #00bcd4;
+  --coach-border: rgba(255, 255, 255, 0.1);
+
+  background-color: var(--coach-bg);
+  color: var(--coach-text);
+}
+
+.coaches-page .font-display {
+  font-family: var(--font-display), var(--font-heading), system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.coaches-page .coach-meta {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--coach-text-secondary);
+}
+
+.coaches-page .coach-eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--coach-accent);
+}
+
+.coaches-page .coach-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 2px;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.coaches-page .coach-btn-primary {
+  background: var(--coach-accent);
+  color: #041014;
+}
+
+.coaches-page .coach-btn-primary:hover {
+  background: var(--coach-accent-bright);
+}
+
+.coaches-page .coach-btn-secondary {
+  border: 1px solid var(--coach-border);
+  color: var(--coach-text);
+  background: transparent;
+}
+
+.coaches-page .coach-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--coach-accent-bright);
+}
+
+.coaches-page .coach-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+  .coaches-page .coach-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 169, 199, 0.06), transparent 55%);
+}
+
+.coaches-page .hero-photo-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 72% 78% at 50% 42%, transparent 42%, #050607 100%),
+    linear-gradient(to right, #050607 0%, transparent 22%, transparent 78%, #050607 100%),
+    linear-gradient(to bottom, #050607 0%, transparent 16%, transparent 84%, #050607 100%);
+}
+
+/* Coach roster carousel — viewport/track/slide/card height separation */
+.coaches-page .coach-carousel-shell {
+  position: relative;
+  width: 100%;
+}
+
+/* Embla viewport: owns the tall vertical space (NOT the card) */
+.coaches-page .coach-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .coaches-page .coach-carousel-viewport {
+    height: 620px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .coaches-page .coach-carousel-viewport {
+    height: 640px;
+  }
+}
+
+@media (max-width: 639px) {
+  .coaches-page .coach-carousel-viewport {
+    display: flex;
+    align-items: center;
+    min-height: 520px;
+    height: auto;
+  }
+}
+
+/* Track: fills viewport height only to vertically center slides */
+.coaches-page .coach-carousel-track {
+  display: flex;
+  touch-action: pan-y;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .coaches-page .coach-carousel-track {
+    height: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .coaches-page .coach-carousel-track {
+    width: 100%;
+  }
+}
+
+/* Slide: width from Tailwind flex-basis; height always intrinsic */
+.coaches-page .coach-carousel-slide {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  align-self: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+/* Card: fixed intrinsic height — never fill slide/viewport */
+.coaches-page .coach-carousel-card {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  flex: 0 0 auto;
+  align-self: center;
+}

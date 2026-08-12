@@ -20,7 +20,7 @@ const MealRecommendationGlobe = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="relative flex min-h-[320px] items-center justify-center bg-[#030303] sm:min-h-[380px] lg:h-full lg:min-h-0">
+      <div className="relative flex min-h-[320px] items-center justify-center bg-bg-secondary sm:min-h-[380px] lg:h-full lg:min-h-0">
         <div className="absolute h-[74%] w-[74%] rounded-full border border-white/[0.04] animate-breathe-ring" />
         <div className="h-12 w-12 animate-pulse rounded-full bg-white/[0.04]" />
       </div>

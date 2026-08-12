@@ -43,7 +43,7 @@ export function MealRecommendationGlobe({
   return (
     <div
       className={cn(
-        "relative flex min-h-[320px] w-full flex-col overflow-hidden bg-[#030303] sm:min-h-[380px] lg:h-full lg:min-h-0",
+        "relative flex min-h-[320px] w-full flex-col overflow-hidden bg-bg-secondary sm:min-h-[380px] lg:h-full lg:min-h-0",
         className,
       )}
     >
@@ -61,7 +61,7 @@ export function MealRecommendationGlobe({
 
       {/* Region readout */}
       {selected && selectedName && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 shrink-0 bg-gradient-to-t from-[#030303] via-[#030303]/90 to-transparent px-6 pb-6 pt-16 sm:px-8">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 shrink-0 bg-gradient-to-t from-bg-secondary via-bg-secondary/90 to-transparent px-6 pb-6 pt-16 sm:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
               {selectedCuisine && (

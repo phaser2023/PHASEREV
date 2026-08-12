@@ -30,8 +30,8 @@ export default function AthleticPerformancePage() {
       </div>
       <AthleticFeaturesSection />
       <CoachesGridSection
-        title="Elite sport coaches"
-        subtitle="Specialists who understand the demands of your discipline."
+        title="Sport coaches"
+        subtitle="S&C and performance coaching built around how athletes actually train."
         coaches={athleticCoaches.length ? athleticCoaches : featuredCoaches.slice(0, 2)}
         columns={2}
         showEyebrow={false}

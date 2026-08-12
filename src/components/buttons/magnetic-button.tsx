@@ -23,7 +23,7 @@ export function MagneticButton({
 
   const styles = {
     primary:
-      "bg-accent-primary text-text-primary hover:bg-accent-primary-hover active:bg-accent-primary-active",
+      "bg-accent-primary text-primary-foreground hover:bg-accent-primary-hover active:bg-accent-primary-active",
     secondary:
       "border border-white/[0.14] bg-white/[0.03] text-text-primary backdrop-blur-sm hover:border-white/[0.22] hover:bg-white/[0.06]",
     ghost: "text-text-secondary hover:text-text-primary",

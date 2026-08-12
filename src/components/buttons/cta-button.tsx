@@ -18,7 +18,7 @@ export function CTAButton({
 }: CTAButtonProps) {
   const styles = {
     primary:
-      "bg-accent-green text-text-primary hover:bg-accent-primary-hover active:bg-accent-primary-active",
+      "bg-accent-green text-primary-foreground hover:bg-accent-primary-hover active:bg-accent-primary-active",
     secondary:
       "border border-white/[0.12] bg-transparent text-text-primary hover:bg-white/[0.04]",
     ghost: "text-text-secondary hover:text-text-primary",

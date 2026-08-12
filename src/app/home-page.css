@@ -1,0 +1,107 @@
+.home-page {
+  --home-bg: #050607;
+  --home-bg-elevated: #080a0c;
+  --home-bg-panel: #0c1012;
+  --home-text: #f2f3f3;
+  --home-text-secondary: #8e979d;
+  --home-accent: #00a8c6;
+  --home-accent-bright: #00bcd4;
+  --home-border: rgba(255, 255, 255, 0.1);
+
+  background-color: var(--home-bg);
+  color: var(--home-text);
+}
+
+.home-page .font-display {
+  font-family: var(--font-display), var(--font-heading), system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.home-page .home-meta {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--home-text-secondary);
+}
+
+.home-page .home-eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--home-accent);
+}
+
+.home-page .home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 2px;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.home-page .home-btn-primary {
+  background: var(--home-accent);
+  color: #041014;
+}
+
+.home-page .home-btn-primary:hover {
+  background: var(--home-accent-bright);
+}
+
+.home-page .home-btn-secondary {
+  border: 1px solid var(--home-border);
+  color: var(--home-text);
+  background: transparent;
+}
+
+.home-page .home-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--home-accent-bright);
+}
+
+.home-page .home-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.home-page .home-photo-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 72% 78% at 58% 42%, transparent 38%, #050607 100%),
+    linear-gradient(to right, #050607 0%, transparent 28%, transparent 72%, #050607 100%),
+    linear-gradient(to bottom, #050607 0%, transparent 14%, transparent 86%, #050607 100%);
+}
+
+.home-page .home-assessment-shell {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+}
+
+.home-page .home-assessment-shell .section-padding {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.home-page .home-assessment-shell section {
+  background: transparent !important;
+}
+
+.home-page .home-assessment-shell .container {
+  max-width: 1440px;
+  padding-inline: 0;
+}

@@ -110,7 +110,7 @@ export function LoginSection() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="h-10 w-full rounded-lg bg-accent-green text-text-primary hover:bg-accent-primary-hover"
+                className="h-10 w-full rounded-lg bg-accent-green text-primary-foreground hover:bg-accent-primary-hover"
               >
                 {loading ? "Signing in…" : "Sign in"}
               </Button>

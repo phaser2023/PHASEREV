@@ -4,7 +4,7 @@ export const imageConfig = {
   priorityRoutes: ["/", "/ecosystem"],
   sizes: {
     hero: "(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px",
-    card: "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px",
+    card: "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px",
     avatar: "64px",
     thumbnail: "128px",
   },

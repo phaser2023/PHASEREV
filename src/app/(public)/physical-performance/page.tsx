@@ -28,7 +28,7 @@ export default function PhysicalPerformancePage() {
       />
       <CoachesGridSection
         title="Your coaches"
-        subtitle="Expert guidance for every stage of your physical journey."
+        subtitle="Body transform, calisthenics, and physique — coaches who live in the work."
         coaches={physicalCoaches.length ? physicalCoaches : featuredCoaches.slice(0, 2)}
         columns={2}
         showEyebrow={false}
