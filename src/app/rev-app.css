@@ -1,0 +1,633 @@
+/* Rev member app — simple, friendly UI (separate from marketing site) */
+
+.rev-app {
+  --rev-bg: #f4f6f8;
+  --rev-surface: #ffffff;
+  --rev-surface-soft: #eef2f5;
+  --rev-text: #1c2430;
+  --rev-muted: #667085;
+  --rev-border: #e4e8ee;
+  --rev-accent: #00a9c7;
+  --rev-accent-soft: #e5f7fb;
+  --rev-accent-strong: #0088a3;
+  --rev-danger: #d14343;
+  --rev-radius: 24px;
+  --rev-radius-sm: 16px;
+  --rev-radius-pill: 999px;
+  --rev-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.04);
+  --rev-max: 1120px;
+
+  /* Remap older phys tokens so existing workout components inherit the app look */
+  --phys-bg: var(--rev-bg);
+  --phys-bg-elevated: var(--rev-surface-soft);
+  --phys-bg-panel: var(--rev-surface);
+  --phys-text: var(--rev-text);
+  --phys-text-secondary: var(--rev-muted);
+  --phys-accent: var(--rev-accent);
+  --phys-accent-bright: var(--rev-accent-strong);
+  --phys-border: var(--rev-border);
+  --phys-border-strong: #cfd6de;
+  --phys-max: var(--rev-max);
+
+  background: var(--rev-bg);
+  color: var(--rev-text);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.rev-app .font-display,
+.rev-app .phys-eyebrow,
+.rev-app .phys-meta,
+.rev-app .phys-btn,
+.rev-app .phys-tab,
+.rev-app .phys-mode-switch button,
+.rev-app .phys-progress-badge,
+.rev-app .phys-chip,
+.rev-app .phys-stat-value {
+  font-family: var(--font-outfit), system-ui, sans-serif !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+.rev-app .phys-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rev-accent);
+  letter-spacing: 0 !important;
+}
+
+.rev-app .phys-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--rev-muted);
+  letter-spacing: 0 !important;
+}
+
+.rev-app .phys-container {
+  max-width: var(--rev-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .rev-app .phys-container {
+    padding-inline: 1.75rem;
+  }
+}
+
+.rev-app .phys-section-gap {
+  padding-block: 1.75rem;
+}
+
+.rev-app .phys-section-gap-tight {
+  padding-block: 1.25rem;
+}
+
+.rev-app .phys-panel {
+  background: var(--rev-surface);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--rev-radius) !important;
+  box-shadow: var(--rev-shadow);
+}
+
+.rev-app .phys-panel-active {
+  border-color: rgba(0, 169, 199, 0.35);
+  box-shadow: 0 0 0 3px var(--rev-accent-soft), var(--rev-shadow);
+}
+
+.rev-app .phys-btn,
+.rev-app button.phys-btn,
+.rev-app .phys-tab,
+.rev-app button.phys-tab {
+  border-radius: var(--rev-radius-pill) !important;
+}
+
+.rev-app .phys-btn {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+}
+
+.rev-app .phys-btn-primary {
+  background: var(--rev-accent);
+  color: #fff;
+}
+
+.rev-app .phys-btn-primary:hover {
+  background: var(--rev-accent-strong);
+}
+
+.rev-app .phys-btn-secondary {
+  background: var(--rev-surface);
+  border: 1px solid var(--rev-border);
+  color: var(--rev-text);
+}
+
+.rev-app .phys-btn-secondary:hover {
+  border-color: var(--rev-accent);
+  color: var(--rev-accent-strong);
+  background: var(--rev-accent-soft);
+}
+
+.rev-app .phys-btn-ghost {
+  color: var(--rev-muted);
+  border: 1px solid transparent;
+}
+
+.rev-app .phys-btn-ghost:hover {
+  color: var(--rev-text);
+  background: var(--rev-surface-soft);
+}
+
+.rev-app .phys-input {
+  border-radius: var(--rev-radius-pill) !important;
+  border: 1px solid var(--rev-border);
+  background: var(--rev-surface);
+  color: var(--rev-text);
+  padding: 0.7rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.rev-app .phys-input:focus {
+  border-color: var(--rev-accent);
+  box-shadow: 0 0 0 3px var(--rev-accent-soft);
+}
+
+.rev-app .phys-mode-switch {
+  border-radius: var(--rev-radius-pill) !important;
+  border: 1px solid var(--rev-border);
+  background: var(--rev-surface-soft);
+  overflow: hidden;
+}
+
+.rev-app .phys-mode-switch button {
+  padding: 0.55rem 1.05rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rev-muted);
+  border-radius: var(--rev-radius-pill) !important;
+}
+
+.rev-app .phys-mode-switch button[data-active="true"] {
+  background: var(--rev-surface);
+  color: var(--rev-accent-strong);
+  box-shadow: var(--rev-shadow);
+}
+
+.rev-app .phys-tab {
+  padding: 0.65rem 1.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--rev-muted);
+  border: 1px solid transparent;
+  min-height: 44px;
+}
+
+.rev-app .phys-tab:hover:not(:disabled) {
+  color: var(--rev-text);
+  background: var(--rev-surface-soft);
+}
+
+.rev-app .phys-tab-active {
+  color: var(--rev-accent-strong) !important;
+  background: var(--rev-accent-soft) !important;
+  border-color: transparent;
+}
+
+.rev-app .phys-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rev-app .phys-tracker-nav {
+  background: color-mix(in srgb, var(--rev-bg) 92%, transparent);
+  border-bottom: 1px solid var(--rev-border);
+  box-shadow: none;
+}
+
+.rev-app .phys-tracker-capsule {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-radius: var(--rev-radius-pill);
+  border: 1px solid var(--rev-border);
+  background: var(--rev-surface);
+  padding: 0.25rem;
+  box-shadow: var(--rev-shadow);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.rev-app .phys-tracker-capsule::-webkit-scrollbar {
+  display: none;
+}
+
+.rev-app .phys-soft-card {
+  border-radius: var(--rev-radius) !important;
+  border: 1px solid var(--rev-border);
+  background: var(--rev-surface);
+  box-shadow: var(--rev-shadow);
+}
+
+.rev-app .phys-empty {
+  border: 1px dashed var(--rev-border);
+  border-radius: var(--rev-radius) !important;
+  background: var(--rev-surface);
+}
+
+.rev-app .phys-exercise-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--rev-radius-sm) !important;
+  background: linear-gradient(160deg, #e8eef2, #f7fafb);
+  border: 1px solid var(--rev-border);
+}
+
+.rev-app .phys-skill-track {
+  height: 6px;
+  border-radius: var(--rev-radius-pill) !important;
+  background: var(--rev-surface-soft);
+}
+
+.rev-app .phys-skill-fill {
+  border-radius: var(--rev-radius-pill) !important;
+  background: var(--rev-accent);
+}
+
+.rev-app .phys-progress-badge {
+  color: var(--rev-accent-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.rev-app .phys-chip {
+  border-radius: var(--rev-radius-pill) !important;
+  border: none;
+  background: var(--rev-accent-soft);
+  color: var(--rev-accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+}
+
+.rev-app .phys-set-row-complete {
+  background: var(--rev-accent-soft);
+}
+
+.rev-app .phys-week-day,
+.rev-app .phys-week-day.phys-panel {
+  border-radius: var(--rev-radius) !important;
+}
+
+.rev-app .phys-week-day[data-status="today"] {
+  border-color: rgba(0, 169, 199, 0.45);
+  background: var(--rev-accent-soft);
+}
+
+.rev-app .phys-week-day[data-status="completed"] .phys-week-mark {
+  color: var(--rev-accent-strong);
+}
+
+.rev-app .phys-week-day[data-status="rest"] {
+  opacity: 0.7;
+}
+
+.rev-app .phys-modal {
+  border-radius: var(--rev-radius) !important;
+  border: 1px solid var(--rev-border);
+  background: var(--rev-surface);
+  box-shadow: 0 24px 64px rgba(16, 24, 40, 0.18);
+}
+
+.rev-app .phys-modal-backdrop {
+  background: rgba(28, 36, 48, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.rev-app .phys-drawer {
+  background: var(--rev-surface);
+  border-left: 1px solid var(--rev-border);
+  border-radius: var(--rev-radius) 0 0 var(--rev-radius) !important;
+}
+
+.rev-app .phys-metric-strip {
+  border: 1px solid var(--rev-border);
+  border-radius: var(--rev-radius) !important;
+  overflow: hidden;
+  background: var(--rev-border);
+  box-shadow: var(--rev-shadow);
+}
+
+.rev-app .phys-metric-cell {
+  background: var(--rev-surface);
+  padding: 1.1rem 1rem;
+}
+
+.rev-app .phys-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em !important;
+}
+
+.rev-app .phys-heatmap-cell {
+  border-radius: 8px !important;
+}
+
+.rev-app .phys-heatmap-cell[data-level="1"] {
+  background: rgba(0, 169, 199, 0.25);
+}
+
+.rev-app .phys-heatmap-cell[data-level="2"] {
+  background: rgba(0, 169, 199, 0.5);
+}
+
+.rev-app .phys-heatmap-cell[data-level="3"] {
+  background: rgba(0, 188, 212, 0.85);
+}
+
+.rev-app .phys-superset-row {
+  border-left: 3px solid var(--rev-accent);
+}
+
+.rev-app .phys-divider {
+  border-top: 1px solid var(--rev-border);
+}
+
+.rev-app .phys-active-bar {
+  top: 72px;
+}
+
+@media (max-width: 767px) {
+  .rev-app .phys-container {
+    padding-inline: 1rem;
+  }
+
+  .rev-app .phys-section-gap,
+  .rev-app .phys-section-gap-tight {
+    padding-block: 1rem;
+  }
+
+  .rev-app .phys-panel {
+    border-radius: 20px !important;
+  }
+
+  .rev-app .phys-btn {
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+  }
+
+  .rev-app .phys-tab {
+    padding: 0.55rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .rev-app .phys-drawer {
+    width: 100%;
+    border-radius: var(--rev-radius) var(--rev-radius) 0 0 !important;
+  }
+
+  .rev-app .phys-modal.phys-container {
+    width: calc(100% - 1rem);
+    max-height: min(90vh, 720px);
+  }
+
+  .rev-app .phys-active-bar {
+    top: 64px;
+  }
+
+  .rev-app .phys-rest-sticky {
+    position: sticky;
+    bottom: 4.75rem;
+    z-index: 20;
+  }
+}
+
+/* Soften remaining marketing-style uppercase headings inside the app */
+.rev-app h1.uppercase,
+.rev-app h2.uppercase,
+.rev-app h3.uppercase,
+.rev-app .font-display.uppercase,
+.rev-app [class*="uppercase"].font-display {
+  text-transform: none !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700;
+}
+
+/* Shell + app theme tokens (light default, dark via html.dark) */
+.rev-shell {
+  --rev-bg: #f4f6f8;
+  --rev-surface: #ffffff;
+  --rev-surface-soft: #eef2f5;
+  --rev-text: #1c2430;
+  --rev-muted: #667085;
+  --rev-border: #e4e8ee;
+  --rev-accent: #00a9c7;
+  --rev-accent-soft: #e5f7fb;
+  --rev-accent-strong: #0088a3;
+
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  background: var(--rev-bg);
+  color: var(--rev-text);
+}
+
+html.dark .rev-shell {
+  --rev-bg: #0f1215;
+  --rev-surface: #171b20;
+  --rev-surface-soft: #1e242b;
+  --rev-text: #f2f4f7;
+  --rev-muted: #98a2b3;
+  --rev-border: #2a313a;
+  --rev-accent: #00bcd4;
+  --rev-accent-soft: rgba(0, 188, 212, 0.14);
+  --rev-accent-strong: #5ed7e8;
+}
+
+.rev-shell-sidebar {
+  background: var(--rev-surface);
+  border-right: 1px solid var(--rev-border);
+}
+
+.rev-shell-top {
+  background: color-mix(in srgb, var(--rev-surface) 92%, transparent);
+  border-bottom: 1px solid var(--rev-border);
+  backdrop-filter: blur(12px);
+}
+
+.rev-shell-mobile-nav {
+  border-top: 1px solid var(--rev-border);
+  background: color-mix(in srgb, var(--rev-surface) 95%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Force app tokens over marketing .physical-page dark theme (same element) */
+.rev-app.physical-page,
+.rev-app {
+  --phys-bg: var(--rev-bg);
+  --phys-bg-elevated: var(--rev-surface-soft);
+  --phys-bg-panel: var(--rev-surface);
+  --phys-text: var(--rev-text);
+  --phys-text-secondary: var(--rev-muted);
+  --phys-accent: var(--rev-accent);
+  --phys-accent-bright: var(--rev-accent-strong);
+  --phys-border: var(--rev-border);
+  --phys-border-strong: #cfd6de;
+  --phys-max: var(--rev-max);
+
+  background-color: var(--rev-bg) !important;
+  color: var(--rev-text) !important;
+}
+
+.rev-app .phys-panel,
+.rev-app .phys-soft-card,
+.rev-app .phys-modal,
+.rev-app .phys-drawer,
+.rev-app .phys-metric-cell {
+  background: var(--rev-surface) !important;
+  color: var(--rev-text);
+  border-color: var(--rev-border) !important;
+}
+
+.rev-app .phys-input {
+  background: var(--rev-surface) !important;
+  color: var(--rev-text) !important;
+  border-color: var(--rev-border) !important;
+}
+
+.rev-app .phys-btn-secondary {
+  background: var(--rev-surface) !important;
+  color: var(--rev-text) !important;
+  border-color: var(--rev-border) !important;
+}
+
+.rev-app .phys-btn-ghost {
+  color: var(--rev-muted) !important;
+}
+
+.rev-app .phys-btn-primary {
+  background: var(--rev-accent) !important;
+  color: #ffffff !important;
+}
+
+.rev-app .phys-meta,
+.rev-app .phys-eyebrow {
+  color: var(--rev-muted) !important;
+}
+
+.rev-app .phys-eyebrow {
+  color: var(--rev-accent) !important;
+}
+
+.rev-app .phys-exercise-thumb {
+  background: linear-gradient(160deg, #e8eef2, #f7fafb) !important;
+  border-color: var(--rev-border) !important;
+}
+
+.rev-app .phys-heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rev-app .phys-heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 10px !important;
+  background: var(--rev-surface-soft) !important;
+  border: 1px solid var(--rev-border);
+  color: var(--rev-muted);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rev-app .phys-heatmap-cell[data-level="1"] {
+  background: rgba(0, 169, 199, 0.2) !important;
+  color: var(--rev-accent-strong);
+  border-color: transparent;
+}
+
+.rev-app .phys-heatmap-cell[data-level="2"] {
+  background: rgba(0, 169, 199, 0.45) !important;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.rev-app .phys-heatmap-cell[data-level="3"] {
+  background: var(--rev-accent) !important;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.rev-app .phys-heatmap-cell[data-empty="true"] {
+  visibility: hidden;
+  border: none;
+  background: transparent !important;
+}
+
+.rev-app .phys-heatmap-weekday {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rev-muted);
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.rev-app .phys-modal-backdrop {
+  background: rgba(28, 36, 48, 0.4) !important;
+}
+
+html.dark .rev-app.physical-page,
+html.dark .rev-app {
+  --rev-bg: #0f1215;
+  --rev-surface: #171b20;
+  --rev-surface-soft: #1e242b;
+  --rev-text: #f2f4f7;
+  --rev-muted: #98a2b3;
+  --rev-border: #2a313a;
+  --rev-accent: #00bcd4;
+  --rev-accent-soft: rgba(0, 188, 212, 0.14);
+  --rev-accent-strong: #5ed7e8;
+  --rev-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --phys-border-strong: #3a434e;
+  background-color: var(--rev-bg) !important;
+  color: var(--rev-text) !important;
+}
+
+html.dark .rev-app .phys-tracker-nav {
+  background: rgba(15, 18, 21, 0.92);
+}
+
+html.dark .rev-app .phys-btn-primary {
+  color: #042028 !important;
+}
+
+html.dark .rev-app .phys-exercise-thumb {
+  background: linear-gradient(160deg, #1e242b, #171b20) !important;
+}
+
+html.dark .rev-app .phys-modal-backdrop {
+  background: rgba(8, 10, 12, 0.72) !important;
+}
+
+html.dark .rev-app .phys-heatmap-cell {
+  background: var(--rev-surface-soft) !important;
+  border-color: var(--rev-border);
+  color: var(--rev-muted);
+}
+
+html.dark .rev-app .phys-heatmap-cell[data-level="1"] {
+  background: rgba(0, 188, 212, 0.22) !important;
+  color: var(--rev-accent-strong);
+}
+
+html.dark .rev-app .phys-heatmap-cell[data-level="2"] {
+  background: rgba(0, 188, 212, 0.5) !important;
+  color: #042028;
+}
+
+html.dark .rev-app .phys-heatmap-cell[data-level="3"] {
+  background: var(--rev-accent) !important;
+  color: #042028;
+}

@@ -18,7 +18,7 @@ export function HomeHero() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 flex min-h-0 flex-col justify-center lg:col-span-6 lg:pr-10"
         >
-          <h1 className="font-display text-[clamp(1.75rem,4.8vw,5rem)] leading-[0.86] font-medium uppercase">
+          <h1 className="font-display text-[clamp(1.5rem,3.6vw,3.75rem)] leading-[0.92] font-medium uppercase">
             {copy.headline.map((line) => (
               <span
                 key={line.text}

@@ -13,6 +13,7 @@ export const publicRoutes = {
 export const revRoutes = {
   root: "/rev",
   overview: "/rev/overview",
+  workouts: "/rev/workouts",
 } as const;
 
 export const allRoutes = {

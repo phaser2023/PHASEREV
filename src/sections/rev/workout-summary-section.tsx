@@ -1,5 +1,6 @@
-import { Calendar, Flame, Dumbbell } from "lucide-react";
-import { GlassCard } from "@/components/cards/glass-card";
+import Link from "next/link";
+import { ArrowRight, Calendar, Dumbbell, Flame } from "lucide-react";
+import { revRoutes } from "@/constants/routes";
 
 interface WorkoutSummaryProps {
   lastWorkout: string;
@@ -20,52 +21,64 @@ export function WorkoutSummarySection({
   weeklyCompleted,
   weeklyTarget,
 }: WorkoutSummaryProps) {
-  const pct = (weeklyCompleted / weeklyTarget) * 100;
+  const pct = Math.min(100, (weeklyCompleted / weeklyTarget) * 100);
 
   return (
-    <GlassCard>
+    <div className="rounded-3xl border border-[var(--rev-border)] bg-[var(--rev-surface)] p-5 shadow-[var(--rev-shadow)] sm:p-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-green/10">
-          <Dumbbell className="h-5 w-5 text-accent-green" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--rev-accent-soft)]">
+          <Dumbbell className="h-5 w-5 text-[var(--rev-accent)]" />
         </div>
-        <h3 className="font-semibold">Workout Summary</h3>
+        <div>
+          <h4 className="font-semibold text-[var(--rev-text)]">Workout summary</h4>
+          <p className="text-sm text-[var(--rev-muted)]">Stay on your plan</p>
+        </div>
       </div>
 
-      <div className="mt-6 space-y-4">
-        <div>
-          <p className="text-sm text-text-secondary">Last session</p>
-          <p className="font-medium">{lastWorkout}</p>
-          <p className="text-sm text-text-secondary">
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl bg-[var(--rev-surface-soft)] p-4">
+          <p className="text-xs font-medium text-[var(--rev-muted)]">Last session</p>
+          <p className="mt-1 font-semibold text-[var(--rev-text)]">{lastWorkout}</p>
+          <p className="mt-1 text-sm text-[var(--rev-muted)]">
             {duration} · {calories} kcal
           </p>
         </div>
 
-        <div className="border-t border-white/10 pt-4">
-          <div className="flex items-center gap-2 text-sm text-text-secondary">
-            <Calendar className="h-4 w-4" />
-            Next: {nextSession}
-          </div>
-          <p className="mt-1 text-sm">{nextTime}</p>
-        </div>
-
-        <div className="border-t border-white/10 pt-4">
-          <div className="flex items-center justify-between text-sm">
-            <span className="flex items-center gap-1 text-text-secondary">
-              <Flame className="h-4 w-4 text-accent-green" />
-              Weekly goal
-            </span>
-            <span className="font-mono">
-              {weeklyCompleted}/{weeklyTarget}
-            </span>
-          </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-            <div
-              className="h-full rounded-full bg-accent-green transition-all"
-              style={{ width: `${pct}%` }}
-            />
-          </div>
+        <div className="rounded-2xl bg-[var(--rev-surface-soft)] p-4">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-[var(--rev-muted)]">
+            <Calendar className="h-3.5 w-3.5" />
+            Next up
+          </p>
+          <p className="mt-1 font-semibold text-[var(--rev-text)]">{nextSession}</p>
+          <p className="mt-1 text-sm text-[var(--rev-muted)]">{nextTime}</p>
         </div>
       </div>
-    </GlassCard>
+
+      <div className="mt-5">
+        <div className="mb-2 flex items-center justify-between text-sm">
+          <span className="flex items-center gap-1.5 font-medium text-[var(--rev-muted)]">
+            <Flame className="h-4 w-4 text-[var(--rev-accent)]" />
+            This week
+          </span>
+          <span className="font-semibold text-[var(--rev-text)]">
+            {weeklyCompleted}/{weeklyTarget} workouts
+          </span>
+        </div>
+        <div className="h-2.5 overflow-hidden rounded-full bg-[var(--rev-surface-soft)]">
+          <div
+            className="h-full rounded-full bg-[var(--rev-accent)] transition-all"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </div>
+
+      <Link
+        href={revRoutes.workouts}
+        className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--rev-accent)] transition-colors hover:text-[var(--rev-accent-strong)]"
+      >
+        Open workouts
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
   );
 }

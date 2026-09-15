@@ -1,48 +1,54 @@
 "use client";
 
-import { Bell, Search } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { ThemeToggle } from "@/components/navigation/theme-toggle";
 import { useMemberAccess } from "@/hooks/use-member-access";
+import { usePathname } from "next/navigation";
 
 interface RevTopNavProps {
   greeting: string;
   memberName: string;
 }
 
-export function RevTopNav({ greeting, memberName }: RevTopNavProps) {
+function sectionLabel(pathname: string): string {
+  if (pathname.startsWith("/rev/workouts")) return "Workouts";
+  if (pathname.startsWith("/rev/overview")) return "Home";
+  return "App";
+}
+
+export function RevTopNav({ memberName }: RevTopNavProps) {
   const { signOut } = useMemberAccess();
+  const pathname = usePathname();
+  const section = sectionLabel(pathname);
+  const initial = memberName.charAt(0).toUpperCase();
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-border bg-bg-primary/80 px-6 backdrop-blur-xl">
-      <div>
-        <p className="text-sm text-text-secondary">{greeting}</p>
-        <h1 className="text-lg font-semibold text-text-primary">{memberName}</h1>
+    <header className="rev-shell-top sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
+      <div className="min-w-0">
+        <h1 className="truncate text-base font-semibold tracking-tight text-[var(--rev-text)] sm:text-lg">
+          {section}
+        </h1>
       </div>
-      <div className="flex items-center gap-3">
-        <ThemeToggle />
+
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <ThemeToggle className="!h-9 !w-9 !rounded-full !border-[var(--rev-border)] !bg-[var(--rev-surface)] !text-[var(--rev-muted)] hover:!bg-[var(--rev-surface-soft)] hover:!text-[var(--rev-text)] sm:!h-10 sm:!w-10" />
+
         <button
           type="button"
           onClick={signOut}
-          className="hidden rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-muted hover:text-text-primary sm:inline-flex"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--rev-border)] bg-[var(--rev-surface)] text-[var(--rev-muted)] transition-colors hover:bg-[var(--rev-surface-soft)] hover:text-[var(--rev-text)] sm:h-10 sm:w-auto sm:gap-2 sm:px-3"
+          aria-label="Sign out"
         >
-          Sign out
+          <LogOut className="h-4 w-4" />
+          <span className="hidden text-sm font-medium sm:inline">Sign out</span>
         </button>
-        <button
-          type="button"
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary hover:bg-muted"
-          aria-label="Search"
+
+        <div
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--rev-accent)] text-sm font-semibold text-white sm:h-10 sm:w-10"
+          aria-label={memberName}
+          title={memberName}
         >
-          <Search className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary hover:bg-muted"
-          aria-label="Notifications"
-        >
-          <Bell className="h-4 w-4" />
-        </button>
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-accent-green via-accent-primary-light to-accent-champagne text-xs font-bold text-primary-foreground">
-          {memberName.charAt(0)}
+          {initial}
         </div>
       </div>
     </header>

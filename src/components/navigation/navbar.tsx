@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { CTAButton } from "@/components/buttons/cta-button";
 import { useMemberAccess } from "@/hooks/use-member-access";
 
 interface NavItem {
@@ -43,18 +42,14 @@ function NavLink({
       href={item.href}
       onClick={onNavigate}
       className={cn(
-        "relative z-10 rounded-full px-2.5 py-1.5 text-[13px] font-medium tracking-tight transition-colors duration-200 xl:px-3",
-        active ? "text-text-primary" : "text-text-secondary/90 hover:text-text-primary",
+        "relative px-2 py-2 font-mono text-[13px] tracking-[0.12em] uppercase transition-colors duration-200 xl:px-2.5",
+        active ? "text-[#f2f3f3]" : "text-[#8e979d] hover:text-[#f2f3f3]",
       )}
     >
       {active && (
-        <m.span
-          layoutId="nav-pill"
-          className="absolute inset-0 rounded-full bg-white/[0.08]"
-          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-        />
+        <span className="absolute inset-x-2 -bottom-px h-px bg-[#00bcd4]/90 xl:inset-x-2.5" />
       )}
-      <span className="relative">{item.label}</span>
+      {item.label}
     </Link>
   );
 }
@@ -85,93 +80,82 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
   );
 
   return (
-    <header className="fixed top-0 z-50 w-full px-3 pt-3 sm:px-5 lg:px-8">
-      <div
-        className={cn(
-          "mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 transition-all duration-500 sm:px-4",
-          scrolled
-            ? "rounded-2xl border border-white/[0.08] bg-bg-primary/85 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-            : "rounded-2xl border border-transparent bg-transparent",
-        )}
-      >
-        {/* Brand */}
+    <header
+      className={cn(
+        "fixed top-0 z-50 w-full border-b transition-all duration-300",
+        scrolled
+          ? "h-14 border-white/10 bg-[#050607]/90 backdrop-blur-md"
+          : "h-16 border-transparent bg-[#050607]/35 backdrop-blur-sm",
+      )}
+    >
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
         <Link href="/" className="group min-w-0 shrink-0 leading-none">
-          <span className="block truncate text-[15px] font-semibold tracking-tight text-text-primary sm:text-base">
+          <span
+            className="block truncate text-base tracking-wide text-[#f2f3f3] uppercase sm:text-lg"
+            style={{ fontFamily: "var(--font-display), var(--font-heading), system-ui, sans-serif" }}
+          >
             {brandFirst}{" "}
-            {brandSecond && (
-              <span className="text-accent-primary">{brandSecond}</span>
-            )}
+            {brandSecond && <span className="text-[#00bcd4]">{brandSecond}</span>}
           </span>
           {brandTagline && (
-            <span className="mt-1 hidden text-[9px] font-medium tracking-[0.18em] text-text-muted/80 uppercase xl:block">
+            <span className="mt-1 hidden font-mono text-[9px] tracking-[0.18em] text-[#8e979d] uppercase xl:block">
               {brandTagline}
             </span>
           )}
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden min-w-0 flex-1 justify-center lg:flex">
-          <div
-            className={cn(
-              "flex items-center gap-0.5 rounded-full p-1 transition-colors duration-500",
-              scrolled
-                ? "border border-white/[0.06] bg-white/[0.03]"
-                : "border border-white/[0.07] bg-black/25 backdrop-blur-md",
-            )}
-          >
-            {ecosystem.map((item) => (
-              <NavLink key={item.href} item={item} pathname={pathname} />
-            ))}
-            <span className="mx-0.5 h-3 w-px bg-white/[0.08]" aria-hidden />
-            {pillars.map((item) => (
-              <NavLink key={item.href} item={item} pathname={pathname} />
-            ))}
-            <span className="mx-0.5 h-3 w-px bg-white/[0.08]" aria-hidden />
-            {platform.map((item) => (
-              <NavLink key={item.href} item={item} pathname={pathname} />
-            ))}
-          </div>
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
+          {ecosystem.map((item) => (
+            <NavLink key={item.href} item={item} pathname={pathname} />
+          ))}
+          <span className="mx-1.5 h-3 w-px bg-white/10" aria-hidden />
+          {pillars.map((item) => (
+            <NavLink key={item.href} item={item} pathname={pathname} />
+          ))}
+          <span className="mx-1.5 h-3 w-px bg-white/10" aria-hidden />
+          {platform.map((item) => (
+            <NavLink key={item.href} item={item} pathname={pathname} />
+          ))}
         </nav>
 
-        {/* Actions */}
-        <div className="hidden shrink-0 items-center gap-1.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           {isMember ? (
             <>
               <button
                 type="button"
                 onClick={signOut}
-                className="rounded-full px-3 py-2 text-[13px] font-medium text-text-muted transition-colors hover:text-text-primary"
+                className="px-2 py-2 font-mono text-[13px] tracking-[0.12em] text-[#8e979d] uppercase transition-colors hover:text-[#f2f3f3]"
               >
                 Sign out
               </button>
-              <CTAButton label="Open Rev" href="/rev/overview" size="sm" />
+              <Link
+                href="/rev/overview"
+                className="inline-flex items-center rounded-sm bg-[#00a8c6] px-3.5 py-2 font-mono text-[12px] tracking-[0.14em] text-[#041014] uppercase transition-colors hover:bg-[#00bcd4]"
+              >
+                Open Rev
+              </Link>
             </>
           ) : (
             <>
               <Link
                 href="/login"
-                className="rounded-full px-3.5 py-2 text-[13px] font-medium text-text-secondary/90 transition-colors hover:text-text-primary"
+                className="px-2.5 py-2 font-mono text-[13px] tracking-[0.12em] text-[#8e979d] uppercase transition-colors hover:text-[#f2f3f3]"
               >
                 Sign in
               </Link>
-              <CTAButton
-                label="Enter Rev"
+              <Link
                 href={`/login?returnUrl=${encodeURIComponent("/rev/overview")}`}
-                size="sm"
-              />
+                className="inline-flex items-center rounded-sm bg-[#00a8c6] px-3.5 py-2 font-mono text-[12px] tracking-[0.14em] text-[#041014] uppercase transition-colors hover:bg-[#00bcd4]"
+              >
+                Enter Rev
+              </Link>
             </>
           )}
         </div>
 
-        {/* Mobile toggle */}
         <button
           type="button"
-          className={cn(
-            "flex h-9 w-9 items-center justify-center rounded-full text-text-secondary transition-colors hover:text-text-primary lg:hidden",
-            scrolled
-              ? "border border-white/[0.08] bg-white/[0.03]"
-              : "border border-white/[0.1] bg-black/30 backdrop-blur-md",
-          )}
+          className="flex h-9 w-9 items-center justify-center text-[#8e979d] transition-colors hover:text-[#f2f3f3] lg:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label="Toggle menu"
@@ -180,7 +164,6 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
         </button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <m.div
@@ -188,10 +171,10 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-white/[0.08] bg-bg-primary/95 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:hidden"
+            className="border-t border-white/10 bg-[#050607]/96 backdrop-blur-xl lg:hidden"
           >
-            <nav className="p-3">
-              <p className="px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-text-muted uppercase">
+            <nav className="mx-auto max-w-[1440px] p-4 px-5 sm:px-6">
+              <p className="px-2 py-2 font-mono text-[10px] tracking-[0.14em] text-[#8e979d] uppercase">
                 Ecosystem
               </p>
               {ecosystem.map((item) => (
@@ -203,7 +186,7 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
                 />
               ))}
 
-              <p className="mt-2 px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-text-muted uppercase">
+              <p className="mt-2 px-2 py-2 font-mono text-[10px] tracking-[0.14em] text-[#8e979d] uppercase">
                 Pillars
               </p>
               {pillars.map((item) => (
@@ -215,7 +198,7 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
                 />
               ))}
 
-              <p className="mt-2 px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-text-muted uppercase">
+              <p className="mt-2 px-2 py-2 font-mono text-[10px] tracking-[0.14em] text-[#8e979d] uppercase">
                 Membership
               </p>
               {platform.map((item) => (
@@ -227,7 +210,7 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
                 />
               ))}
 
-              <div className="mt-3 space-y-2 border-t border-white/[0.06] pt-3">
+              <div className="mt-3 space-y-2 border-t border-white/10 pt-3">
                 {isMember ? (
                   <>
                     <button
@@ -236,26 +219,34 @@ export function Navbar({ siteName, brandTagline, navItems }: NavbarProps) {
                         setOpen(false);
                         signOut();
                       }}
-                      className="block w-full rounded-xl px-3 py-2.5 text-left text-sm text-text-muted hover:bg-white/[0.03] hover:text-text-primary"
+                      className="block w-full px-2 py-2.5 text-left font-mono text-[13px] tracking-[0.12em] text-[#8e979d] uppercase hover:text-[#f2f3f3]"
                     >
                       Sign out
                     </button>
-                    <CTAButton label="Open Rev" href="/rev/overview" className="w-full" />
+                    <Link
+                      href="/rev/overview"
+                      onClick={() => setOpen(false)}
+                      className="inline-flex w-full items-center justify-center rounded-sm bg-[#00a8c6] px-3 py-2.5 font-mono text-[12px] tracking-[0.14em] text-[#041014] uppercase"
+                    >
+                      Open Rev
+                    </Link>
                   </>
                 ) : (
                   <>
                     <Link
                       href="/login"
                       onClick={() => setOpen(false)}
-                      className="block rounded-xl px-3 py-2.5 text-sm text-text-secondary hover:bg-white/[0.03] hover:text-text-primary"
+                      className="block px-2 py-2.5 font-mono text-[13px] tracking-[0.12em] text-[#8e979d] uppercase hover:text-[#f2f3f3]"
                     >
                       Sign in
                     </Link>
-                    <CTAButton
-                      label="Enter Rev"
+                    <Link
                       href={`/login?returnUrl=${encodeURIComponent("/rev/overview")}`}
-                      className="w-full"
-                    />
+                      onClick={() => setOpen(false)}
+                      className="inline-flex w-full items-center justify-center rounded-sm bg-[#00a8c6] px-3 py-2.5 font-mono text-[12px] tracking-[0.14em] text-[#041014] uppercase"
+                    >
+                      Enter Rev
+                    </Link>
                   </>
                 )}
               </div>
@@ -283,14 +274,12 @@ function MobileNavLink({
       href={item.href}
       onClick={onNavigate}
       className={cn(
-        "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors",
-        active
-          ? "bg-accent-primary/10 text-text-primary ring-1 ring-accent-primary/20"
-          : "text-text-secondary hover:bg-white/[0.03] hover:text-text-primary",
+        "flex items-center justify-between px-2 py-2.5 font-mono text-[13px] tracking-[0.1em] uppercase transition-colors",
+        active ? "text-[#00bcd4]" : "text-[#8e979d] hover:text-[#f2f3f3]",
       )}
     >
       {item.label}
-      {active && <span className="h-1.5 w-1.5 rounded-full bg-accent-primary" />}
+      {active && <span className="h-px w-4 bg-[#00bcd4]" />}
     </Link>
   );
 }

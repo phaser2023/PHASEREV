@@ -29,12 +29,8 @@ export const footerLinks = {
 } as const;
 
 export const revNavItems = [
-  { label: "Overview", href: "/rev/overview", icon: "LayoutDashboard" },
-  { label: "Workouts", href: "/rev/overview", icon: "Dumbbell", disabled: true },
-  { label: "Nutrition", href: "/rev/overview", icon: "Apple", disabled: true },
-  { label: "Mental", href: "/rev/overview", icon: "Brain", disabled: true },
-  { label: "Progress", href: "/rev/overview", icon: "TrendingUp", disabled: true },
-  { label: "Settings", href: "/rev/overview", icon: "Settings", disabled: true },
+  { label: "Home", href: "/rev/overview", icon: "LayoutDashboard" },
+  { label: "Workouts", href: "/rev/workouts", icon: "Dumbbell" },
 ] as const;
 
 export const siteMeta = {

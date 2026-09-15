@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Oswald, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Oswald, Outfit, Space_Grotesk } from "next/font/google";
 import { AppProviders } from "@/providers";
 import { siteMeta } from "@/constants/navigation";
 import "./globals.css";
@@ -28,6 +28,12 @@ const oswald = Oswald({
   display: "swap",
 });
 
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: siteMeta.name,
@@ -44,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${oswald.variable}`}
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${oswald.variable} ${outfit.variable}`}
       suppressHydrationWarning
     >
       <body>

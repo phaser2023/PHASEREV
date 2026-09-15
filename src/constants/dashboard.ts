@@ -45,11 +45,11 @@ export const progressCards = [
 ] as const;
 
 export const workoutSummary = {
-  lastWorkout: "Upper Body Strength",
+  lastWorkout: "Gym · Push",
   duration: "52 min",
   calories: 420,
-  nextSession: "HIIT Ignition",
-  nextTime: "Tomorrow, 7:00 AM",
+  nextSession: "Gym · Pull",
+  nextTime: "Tomorrow · morning",
   weeklyCompleted: 4,
   weeklyTarget: 5,
 } as const;
@@ -63,16 +63,16 @@ export const nutritionSummary = {
 } as const;
 
 export const achievements = [
-  { id: "1", title: "7-Day Streak", description: "Completed workouts 7 days in a row", icon: "flame", unlocked: true },
-  { id: "2", title: "Macro Master", description: "Hit macro targets 5 days straight", icon: "target", unlocked: true },
-  { id: "3", title: "Mindful Week", description: "Meditated every day this week", icon: "brain", unlocked: true },
-  { id: "4", title: "Elite Athlete", description: "Complete 50 sport-specific sessions", icon: "trophy", unlocked: false },
+  { id: "1", title: "7-Day Streak", description: "Completed gym or calisthenics sessions 7 days in a row", icon: "flame", unlocked: true },
+  { id: "2", title: "Volume Climber", description: "Hit a new weekly training volume PR", icon: "target", unlocked: true },
+  { id: "3", title: "Skill Progress", description: "Improved a calisthenics skill progression", icon: "brain", unlocked: true },
+  { id: "4", title: "Consistency King", description: "Complete 50 gym or calisthenics sessions", icon: "trophy", unlocked: false },
 ] as const;
 
 export const recentActivity = [
-  { id: "1", type: "workout", title: "Upper Body Strength", time: "2 hours ago", pillar: "Physical" },
-  { id: "2", type: "meal", title: "Logged lunch — High Protein Bowl", time: "4 hours ago", pillar: "Nutrition" },
-  { id: "3", type: "meditation", title: "Deep Focus — 15 min", time: "Yesterday", pillar: "Mental" },
-  { id: "4", type: "achievement", title: "Unlocked: Macro Master", time: "Yesterday", pillar: "Cross" },
-  { id: "5", type: "consultation", title: "Session with Dr. Rahul Nair", time: "2 days ago", pillar: "Nutrition" },
+  { id: "1", type: "workout", title: "Gym · Push", time: "2 hours ago", pillar: "Gym" },
+  { id: "2", type: "workout", title: "Gym · Pull", time: "Yesterday", pillar: "Gym" },
+  { id: "3", type: "workout", title: "Calisthenics · Skills", time: "2 days ago", pillar: "Calisthenics" },
+  { id: "4", type: "achievement", title: "Unlocked: Volume Climber", time: "2 days ago", pillar: "Progress" },
+  { id: "5", type: "workout", title: "Gym · Legs", time: "3 days ago", pillar: "Gym" },
 ] as const;
